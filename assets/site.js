@@ -10,10 +10,11 @@
   window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',GA);
   document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="lin.ee"]');if(a)gtag('event','line_click',{page:location.pathname});
     var c=e.target.closest&&e.target.closest('[data-ac]');if(c)gtag('event','cta_click',{cta:c.dataset.ac,page:location.pathname});});
-  // 結果頁下一步：私訊（<div class="ac-next" data-tool="x"></div>）
-  var IGDM='https://ig.me/m/chrisweiche1006';
+  // 結果頁下一步：私訊＋活動（過了 EV_END 活動卡和＋號「報名小課」自動不顯示）（<div class="ac-next" data-tool="x"></div>）
+  var IGDM='https://ig.me/m/chrisweiche1006',FORM='https://docs.google.com/forms/d/e/1FAIpQLSdlXvASgeAfJBT9IRQvanXCnOdNZ1JKSSKeNTjzBG35-FVDBQ/viewform',EV_END=Date.parse('2026-12-13T14:00:00+08:00'),evOn=Date.now()<EV_END;
   function fill(){document.querySelectorAll('.ac-next:not([data-done])').forEach(function(d){d.dataset.done=1;
-    d.innerHTML='<div class="acn"><p>看完結果還是卡卡的？把這個結果傳給我，我陪妳一起看</p><a data-ac="dm" href="'+IGDM+'" target="_blank" rel="noopener">私訊 Chen 聊聊</a></div>';
+    d.innerHTML='<div class="acn"><p>看完結果還是卡卡的？把這個結果傳給我，我陪妳一起看</p><a data-ac="dm" href="'+IGDM+'" target="_blank" rel="noopener">私訊 Chen 聊聊</a></div>'+
+     (evOn?'<div class="acn acn-ev"><p>12/13（日）下午 14:00–17:00<br>三重工作室，生日講座</p><a data-ac="event1213" href="'+FORM+'" target="_blank" rel="noopener">報名 12/13 這場</a></div>':'');
     if(d.dataset.tool&&!d.dataset.nodone)window.acDone(d.dataset.tool);});}
   window.acDone=function(t){gtag('event','quiz_complete',{tool:t});};
   document.addEventListener('DOMContentLoaded',function(){fill();new MutationObserver(fill).observe(document.body,{childList:true,subtree:true});});
@@ -39,7 +40,7 @@
    '<a class="f-fb" href="https://www.facebook.com/profile.php?id=100013899103094" target="_blank" rel="noopener" aria-label="Facebook">'+fb+'Facebook</a>'+
    '<a class="f-th" href="https://www.threads.net/@chrisweiche1006" target="_blank" rel="noopener" aria-label="Threads">'+th+'Threads</a>'+
    '<a class="f-ig" href="https://www.instagram.com/chrisweiche1006/" target="_blank" rel="noopener" aria-label="Instagram">'+ig+'Instagram</a>'+
-   '<a class="f-test" data-ac="fab-event" href="https://docs.google.com/forms/d/e/1FAIpQLSdlXvASgeAfJBT9IRQvanXCnOdNZ1JKSSKeNTjzBG35-FVDBQ/viewform" target="_blank" rel="noopener">📝 報名小課</a><a class="f-test" href="/giver/">🧡 免費測驗</a></div>'+
+   (evOn?'<a class="f-test" data-ac="fab-event" href="'+FORM+'" target="_blank" rel="noopener">📝 報名小課</a>':'')+'<a class="f-test" href="/giver/">🧡 免費測驗</a></div>'+
    '<button class="f-toggle" aria-label="更多">＋</button>'+
    '<a class="f-line" href="'+LINE+'" target="_blank" rel="noopener" aria-label="官方 LINE">'+ln+'<span>官方 LINE</span></a>';
   document.body.appendChild(b);
