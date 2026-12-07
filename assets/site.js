@@ -10,12 +10,10 @@
   window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',GA);
   document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="lin.ee"]');if(a)gtag('event','line_click',{page:location.pathname});
     var c=e.target.closest&&e.target.closest('[data-ac]');if(c)gtag('event','cta_click',{cta:c.dataset.ac,page:location.pathname});});
-  // 結果頁下一步：私訊＋12/6 小課（<div class="ac-next" data-tool="x" data-sis="1"></div>）
-  var IGDM='https://ig.me/m/chrisweiche1006',FORM='https://docs.google.com/forms/d/e/1FAIpQLSdlXvASgeAfJBT9IRQvanXCnOdNZ1JKSSKeNTjzBG35-FVDBQ/viewform';
+  // 結果頁下一步：私訊（<div class="ac-next" data-tool="x"></div>）
+  var IGDM='https://ig.me/m/chrisweiche1006';
   function fill(){document.querySelectorAll('.ac-next:not([data-done])').forEach(function(d){d.dataset.done=1;
-    d.innerHTML='<div class="acn"><p>看完結果還是卡卡的？把這個結果傳給我，我陪妳一起看</p><a data-ac="dm" href="'+IGDM+'" target="_blank" rel="noopener">私訊 Chen 聊聊</a></div>'+
-     '<div class="acn"><p>想當面抽一張牌，看清妳卡在哪一步嗎？12/6 我在現場等妳</p><a data-ac="event1206" href="'+FORM+'" target="_blank" rel="noopener">看 12/6 小課</a>'+
-     (d.dataset.sis?'<small>帶一位姐妹一起來，現場多抽一題</small>':'')+'</div>';
+    d.innerHTML='<div class="acn"><p>看完結果還是卡卡的？把這個結果傳給我，我陪妳一起看</p><a data-ac="dm" href="'+IGDM+'" target="_blank" rel="noopener">私訊 Chen 聊聊</a></div>';
     if(d.dataset.tool&&!d.dataset.nodone)window.acDone(d.dataset.tool);});}
   window.acDone=function(t){gtag('event','quiz_complete',{tool:t});};
   document.addEventListener('DOMContentLoaded',function(){fill();new MutationObserver(fill).observe(document.body,{childList:true,subtree:true});});
