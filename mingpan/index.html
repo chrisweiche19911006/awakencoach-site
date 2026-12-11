@@ -385,5 +385,33 @@ $('hr').innerHTML+=HOURS.map((t,i)=>`<option value="${i}">${t}</option>`).join('
 if(last){$('nm').value=last.nm;$('bd').value=last.ds;$('hr').value=last.h??-1;$('sx').value=last.sx||'女';show(last.nm,last.ds,last.h??-1,last.sx||'女')}else{$('bd').value='1995-12-30';$('hr').value=6;show('範例生日','1995-12-30',6,'女')}
 }
 </script>
+<!--WEB-START-->
+<style>
+.web-cta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 4px}
+.web-cta .cta{flex:1 1 220px;margin:0;display:flex;align-items:center;justify-content:center;text-align:center}
+.web-cta .web-line{background:#06C755;color:#06210f}
+</style>
+<script>
+(function(){
+  // 網站統計（跟全站同一組 GA）；只記「打開」和「按按鈕」，不送姓名、生日
+  try{var q=new URLSearchParams(location.search),src=q.get('from');
+    if(src&&!q.get('utm_source')){q.set('utm_source',src);q.set('utm_medium','social');q.set('utm_campaign','site-tools');history.replaceState(null,'',location.pathname+'?'+q.toString()+location.hash);}}catch(e){}
+  var GA='G-XXGFTRK3QS',gs=document.createElement('script');gs.async=true;gs.src='https://www.googletagmanager.com/gtag/js?id='+GA;document.head.appendChild(gs);
+  window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',GA);
+  gtag('event','mingpan_open');
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
+    if(/lin\.ee/.test(a.href)){gtag('event','mingpan_line_click');gtag('event','line_click',{page:location.pathname});}
+    else if(/instagram\.com|ig\.me/.test(a.href))gtag('event','mingpan_ig_click');});
+  // 結果下面：IG 私訊＋官方 LINE 並排
+  var LINE='https://lin.ee/wm7XB3jK',IG='https://www.instagram.com/chrisweiche1006/',out=document.getElementById('out');if(!out)return;
+  var ln='<a class="cta web-line" href="'+LINE+'" target="_blank" rel="noopener">加官方 LINE，跟我聊聊</a>';
+  function fill(){if(!out.children.length)return;var o=out.querySelector('.web-cta');if(o){if(!o.dataset.fb||!out.querySelector('a.cta:not(.web-cta a)'))return;o.remove();}
+    var c=out.querySelectorAll('a.cta'),a=c[c.length-1],w=document.createElement('div');w.className='web-cta';
+    if(a){a.parentNode.insertBefore(w,a);w.appendChild(a);w.insertAdjacentHTML('beforeend',ln);}
+    else{w.dataset.fb=1;w.innerHTML='<a class="cta" href="'+IG+'" target="_blank" rel="noopener">IG 私訊 Chen「命盤」</a>'+ln;out.appendChild(w);}}
+  fill();new MutationObserver(fill).observe(out,{childList:true,subtree:true});
+})();
+</script>
+<!--WEB-END-->
 </body>
 </html>
