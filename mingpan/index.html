@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>免費命盤｜馬雅曆、生命密碼、紫微斗數一次看（含合盤）</title>
+<meta name="description" content="免費、不用註冊。輸入生日，一次看馬雅曆五個圖騰、生命密碼三角形（你是幾號人、聯合碼）、紫微斗數命盤，還能輸入兩個人的生日看合盤。">
+<link rel="canonical" href="https://awakencoach.tw/mingpan/">
+<meta property="og:title" content="免費命盤｜馬雅曆、生命密碼、紫微斗數一次看">
+<meta property="og:description" content="輸入生日，看你的馬雅圖騰、幾號人、紫微命宮，還能看兩個人的合盤。">
+<meta property="og:url" content="https://awakencoach.tw/mingpan/">
+<meta property="og:type" content="website">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"生命密碼怎麼算幾號人？","acceptedAnswer":{"@type":"Answer","text":"把出生的年、月、日各兩位數相加，超過 9 再相加到個位數，往上一層層加，三角形最上面的數字就是你的主性格，也就是幾號人。"}},
+{"@type":"Question","name":"馬雅曆的五個圖騰是什麼？","acceptedAnswer":{"@type":"Answer","text":"主印記、支持、挑戰、隱藏、引導五個圖騰，組成你的馬雅十字盤，看你的天賦和人生方向。"}},
+{"@type":"Question","name":"紫微斗數要準備什麼？","acceptedAnswer":{"@type":"Answer","text":"國曆生日、出生時辰和性別。系統會換算農曆，排出十二宮和命宮主星。"}},
+{"@type":"Question","name":"想看完整解盤怎麼辦？","acceptedAnswer":{"@type":"Answer","text":"免費版看得到命盤和重點。想知道聯合碼的完整意思、流年怎麼走、兩個人怎麼相處，可以 IG 私訊覺醒教練 Chen 解盤。"}}]}</script>
+<meta name="claude:search" content="中文命盤查詢工具：輸入生日，同時看馬雅曆（五個圖騰、波符、流年）和生命密碼（三角形命盤、幾號人、聯合碼、流年），還能輸入兩個人的生日看合盤。深藍夜空配紅白藍黃四色與金色。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE  溫暖、清楚，像老師在旁邊講解
+   IDEA   一張命盤卡：馬雅曆十字盤＋生命密碼三角形
+   PICTURE 上方兩張盤並排（十字、三角）
+   COLOUR 深靛夜空＋馬雅四色＋金色；淺色白底靛字
+   TYPE   Noto Sans TC 900／400
+   LAYOUT 輸入→兩張盤→大分頁（馬雅曆／生命密碼／合盤／關於）→小分頁 */
+:root{color-scheme:light dark;--bg:light-dark(#f7f6fb,#12132a);--card:light-dark(#ffffff,#1c1e3d);--ink:light-dark(#1b1d3a,#eceaf6);--mute:light-dark(#5d6080,#a9abc9);--line:light-dark(#e3e2ee,#2d3060);--soft:light-dark(#fbf6ea,#2a2a3f);--gold:#c79a3c;--red:#d6453a;--blue:#2f6fd0;--yellow:#e3a51c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(18px,4vw,44px) max(5vw,16px);max-width:1120px;margin:0 auto}
+h1{font-size:clamp(30px,6vw,44px);line-height:1.1;margin:0 0 6px;font-weight:900;text-wrap:balance}
+h2{font-size:23px;margin:26px 0 10px;font-weight:900}h3{font-size:19px;margin:0 0 6px;font-weight:700}
+p{margin:0 0 10px}.mute{color:var(--mute);font-size:14px}
+form{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 6px}
+input,button{font:inherit;font-size:16px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 12px}
+button{background:var(--gold);color:#1b1206;border:0;font-weight:700;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.boards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:18px;margin-top:14px}
+@media(max-width:760px){.boards{grid-template-columns:minmax(0,1fr)}}
+.board{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px}
+.board h3{font-size:16px;color:var(--mute);font-weight:500;margin-bottom:8px}
+.cross{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.t{border-radius:16px;padding:8px 4px;text-align:center;border:1px solid var(--line);cursor:pointer;background:var(--bg)}
+.g{width:46px;height:46px;border-radius:50%;margin:2px auto 4px;display:grid;place-items:center;font-weight:900;font-size:19px;color:#fff;flex:none}
+.t .r{font-size:12px;color:var(--mute)}.t .n{font-weight:700;font-size:14px;line-height:1.3}
+.t.main{outline:3px solid var(--gold)}
+.c-red{background:var(--red)}.c-white{background:#9aa0bf;color:#1b1d3a!important}.c-blue{background:var(--blue)}.c-yellow{background:var(--yellow);color:#2a1c00!important}
+.tri{width:100%;height:auto;display:block}
+.tri text{font-family:"Noto Sans TC",sans-serif}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:8px 0 6px}
+.tabs button{flex:none;background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.tabs.main{position:sticky;top:0;background:var(--bg);z-index:3}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:12px 0}
+.head{display:flex;gap:14px;align-items:center;margin-bottom:10px}
+.tag{display:inline-block;font-size:13px;padding:2px 10px;border-radius:99px;background:var(--line);margin:2px 4px 2px 0}
+.use{border-left:4px solid var(--gold);padding:8px 12px;background:var(--soft);border-radius:0 12px 12px 0;margin:10px 0}
+details{border-top:1px solid var(--line);padding:8px 0}summary{cursor:pointer;font-weight:700;min-height:36px;display:flex;align-items:center}
+ul{margin:6px 0;padding-left:20px}li{margin:2px 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.big{font-size:44px;font-weight:900;line-height:1;color:var(--gold)}
+.code{font-size:26px;font-weight:900;letter-spacing:2px}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+tr.now td{background:var(--soft);font-weight:700}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:6px}
+.nums{display:flex;flex-wrap:wrap;gap:8px}.nums span{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:900;border:2px solid var(--gold)}.nums span.no{border-style:dashed;border-color:var(--mute);color:var(--mute)}
+.scroll{overflow-x:auto}
+.zwg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;margin:8px 0;font-size:13px;line-height:1.35}
+.zc{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:5px;min-height:96px;display:flex;flex-direction:column;gap:2px}
+.zc.zm{outline:2px solid var(--gold)}.zs b{color:var(--ink);font-size:14px}.zn{color:var(--mute);font-size:11.5px;flex:1}
+.zb{display:flex;justify-content:space-between;font-size:12px}.zb b{color:var(--gold)}.zd{font-size:11px;color:var(--mute)}.zd.zon{color:var(--red);font-weight:700}
+.zcen{grid-row:2/4;grid-column:2/4;display:grid;place-items:center;text-align:center;border:1px dashed var(--line);border-radius:8px;padding:6px;font-size:13px}
+@media(max-width:520px){.zwg{font-size:11px}.zs b{font-size:12px}.zc{min-height:84px;padding:3px}}
+.cta{display:block;margin:14px 0 4px;padding:14px 16px;border-radius:14px;background:var(--gold);color:#1b1206;font-weight:700;text-decoration:none;line-height:1.5}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:5.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:5em;margin-inline-start:-5.5em;color:var(--mute);font-weight:400}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="band" style="padding-bottom:0">
+  <h1>Chen 免費命盤｜馬雅曆・生命密碼・紫微</h1>
+  <p class="mute"><a href="/" style="color:var(--gold)">覺醒教練 Chen</a>｜免費、不用註冊。輸入生日，一次看馬雅曆、生命密碼和紫微斗數；合盤分頁可以再輸入另一個人的生日。</p>
+  <form id="f"><input id="nm" placeholder="名字（可不填）" style="flex:1 1 130px"><input id="bd" type="date" required style="flex:1 1 160px" aria-label="生日"><select id="hr" style="flex:1 1 150px" aria-label="出生時辰"><option value="-1">出生時辰（紫微要用）</option></select><select id="sx" style="flex:0 1 90px" aria-label="性別"><option>女</option><option>男</option></select><button>看命盤</button></form>
+  <div class="boards"><div class="board"><h3>馬雅曆・五個圖騰</h3><div class="cross" id="cross"></div></div><div class="board"><h3>生命密碼・三角形</h3><div id="tri"></div></div><div class="board" id="cb" hidden><h3>聯合碼</h3><div id="codesb"></div></div></div>
+  <p class="mute" id="who" style="margin-top:10px"></p>
+</div>
+<div class="band" style="padding-top:6px">
+  <div class="tabs main" role="tablist" id="mtabs"></div>
+  <div class="tabs" role="tablist" id="stabs"></div>
+  <div id="out"></div>
+</div>
+<script>
+{
+const FULL=false;
+const D={"maya":{"COL":{"red":"紅","white":"白","blue":"藍","yellow":"黃"},"DIR":{"red":["東方","火","啟動、開創","做事很衝。交代事情給你，要絕對授權讓你發揮；可以有夥伴，但不一定喜歡一直跟大家在一起。"],"white":["北方","風","淨化、單純化","很會化繁為簡，找到關鍵點，條列式的邏輯。"],"blue":["西方","水","蛻變、催化","事情要有進展，你會先觀察，再推動改變，給直接的建議。事情停住時，你會告訴你怎麼做、怎麼破圈。"],"yellow":["南方","土","收穫、結果","重結果、重夢想。給你願景、畫面、方向，畫大餅給你聽，講好怎麼辦慶功宴。"]},"FIELD":{"自媒體":[2,3,13,8,14],"健康／美業":[5,16,17,19,7],"財商":[4,6,18,15,12],"身心靈":[10,9,1,11,20]},"S":[null,{"n":"紅龍","c":"red","ch":"龍","k":["滋養","存在","誕生"],"p":"先驅・啟動力","notes":["先驅、發起人，很有啟動力，身體先行動","熱血、目標導向、單打獨鬥、很獨立，喜歡探索與創造"]},{"n":"白風","c":"white","ch":"風","k":["溝通","呼吸","靈性"],"p":"溝通力","notes":["溝通、傳遞、語言的力量、連結；講話一針見血、很會抓重點","表情生動，講話很有感染力（像蔡康永），有影響力與感召力"]},{"n":"藍夜","c":"blue","ch":"夜","k":["夢想","直覺","豐盛"],"p":"豐盛力・心想事成","notes":["豐盛、愛分享、愛學習、愛成長、給予、重視品質","直覺、靈感超強，是夢想家；心想事成，要正面思考"]},{"n":"黃種子","c":"yellow","ch":"種","k":["目標","覺知","開花"],"p":"培育力","notes":["順其自然、培育後進；有耐心、仔細、肯努力，等待開花結果","需要目標感：知道自己為什麼而做、要走到哪裡"]},{"n":"紅蛇","c":"red","ch":"蛇","k":["生存","本能","生命力"],"p":"生命力","notes":["生命力超強、熱情、爆發力；身體覺知強烈，身體就是你的接收器","自信、重視自己的渴望、注重體驗"]},{"n":"白世界橋","c":"white","ch":"橋","k":["平衡","機會","死亡"],"p":"連結力","notes":["有求必應、友善、愛護動物","人脈、機會、整合資源，讓資源交流；搭建平台，把人跟資源給對的人"]},{"n":"藍手","c":"blue","ch":"手","k":["知曉","療癒","實現"],"p":"創造力・實現力","notes":["實踐者、執行力強，從無到有、用雙手去創造","看過、做過、摸過就能學會；一開始反應慢，做起來超快"]},{"n":"黃星星","c":"yellow","ch":"星","k":["美化","藝術","優雅"],"p":"美感力","notes":["天生有美感，藝術家，多才多藝，有鑑賞力","完美主義、運籌帷幄，認真做事、一直研究"]},{"n":"紅月","c":"red","ch":"月","k":["淨化","流動","宇宙之水"],"p":"情感力","notes":["陪伴、同理、愛心、親和力、慈悲，很會跟心靈對話","高敏感，很容易察覺別人的情緒，提供情緒價值"]},{"n":"白狗","c":"white","ch":"狗","k":["愛","忠誠","心"],"p":"圓愛力","notes":["顧全大局、無私、奉獻、忠誠、正義感，很會關懷人","人才挖掘師，看得到別人的閃光點；是非常忠心的工作夥伴"]},{"n":"藍猴","c":"blue","ch":"猴","k":["玩","幻象","魔法"],"p":"玩樂力・魔術師","notes":["有活力、熱情、高 EQ、幽默，很會說故事","學習力強、愛自由、有靈感創意，能穿越幻象看到真相"]},{"n":"黃人","c":"yellow","ch":"人","k":["影響","智慧","自由意志"],"p":"意志力・聖哲","notes":["有自己的想法、自由意志堅定，熱愛自由、不喜歡被限制","叛逆、特立獨行、正義感，會發聲、捍衛、爭取權益"]},{"n":"紅天行者","c":"red","ch":"行","k":["探索","覺醒","空間"],"p":"移動力","notes":["學習、成長、有彈性、好奇、冒險、喜歡移動、臨機應變","好奇寶寶，學得廣不深；直爽、會溝通"]},{"n":"白巫師","c":"white","ch":"巫","k":["迷人","接納","永恆"],"p":"覺察力・顯化","notes":["覺察、專注、冥想，全身投入；意念成真","進入心流容易忘記時間，常不小心遲到"]},{"n":"藍鷹","c":"blue","ch":"鷹","k":["創造","心智","願景"],"p":"願景力・先知","notes":["洞悉未來、格局高、有遠見，分析力、邏輯、統籌都很強","有號召力，會給願景；偏理性思考"]},{"n":"黃戰士","c":"yellow","ch":"戰","k":["提問","無畏","智能"],"p":"戰士力・開創者","notes":["捍衛發聲、挑戰權威、很會提問，十萬個為什麼","無懼、勇於嘗試、不怕辛苦、會召集人"]},{"n":"紅地球","c":"red","ch":"地","k":["進化","共時","導航"],"p":"領航力","notes":["大自然、大地母親，方向感好、愛護生命、腳踏實地","超強第六感，像天線寶寶，老天爺會給靈感；放鬆時（洗澡、開車）最常有靈感"]},{"n":"白鏡","c":"white","ch":"鏡","k":["反射","秩序","無盡"],"p":"真實力","notes":["重整、靜心、反射、看透，心如明鏡、分析力強","容易看到事情的核心，也容易察覺別人的內心"]},{"n":"藍風暴","c":"blue","ch":"暴","k":["催化","能量","自我生成"],"p":"蛻變力・改革者","notes":["催化、蛻變、解放、顛覆，帶領大家改革","很會斷捨離人事物，留下自己需要的；沒用的就自己往前走、不等人"]},{"n":"黃太陽","c":"yellow","ch":"陽","k":["啟蒙","宇宙之火","生命"],"p":"貢獻力・開悟者","notes":["溫暖、充滿能量、包容、喜歡分享、鼓舞人心","顧全大局、奉獻，幫助別人就是幫助自己；使命是找到這輩子的使命"]}],"T":[null,{"n":"磁性","k":["統一","吸引","目的"],"q":"我的目的是什麼？","u":"先講清楚「我要什麼」，人和資源就會被吸過來。"},{"n":"月亮","k":["極化","穩定","挑戰"],"q":"我的挑戰是什麼？","u":"看見兩邊的拉扯，選一邊站穩，挑戰會變成力量。"},{"n":"電力","k":["啟動","連結","服務"],"q":"我怎麼服務得最好？","u":"用服務啟動天賦，連結人，在幫忙中發光。"},{"n":"自我存在","k":["定義","衡量","形式"],"q":"我的服務要用什麼形式？","u":"把天賦定義清楚，做成看得見的形式：方案、流程、作品。"},{"n":"超頻","k":["賦能","指揮","光芒"],"q":"我怎麼替自己充電？","u":"先把自己的力量拿回來，再去帶人、指揮全局。"},{"n":"韻律","k":["組織","平衡","平等"],"q":"我怎麼保持平衡？","u":"安排好節奏和分工，讓大家都平等、穩定。"},{"n":"共振","k":["通道","啟發","調頻"],"q":"我怎麼跟大家同頻？","u":"先安靜下來，當一個通道，靈感會透過你出來。"},{"n":"銀河","k":["和諧","典範","正直"],"q":"我有活出我相信的嗎？","u":"說到做到，成為別人看得到的榜樣。"},{"n":"太陽","k":["脈動","實現","意圖"],"q":"我怎麼達成目標？","u":"有意圖就有行動，用熱情推著事情完成。"},{"n":"行星","k":["完善","生產","顯化"],"q":"我怎麼把事情做好、做出來？","u":"把想法落地成成果，越做越完善。"},{"n":"光譜","k":["溶解","釋放","解放"],"q":"我要放下什麼？","u":"清掉舊的、拆掉框架，空出位置給新的。"},{"n":"水晶","k":["奉獻","普及","合作"],"q":"我怎麼跟大家合作？","u":"把自己的會的分享出去，跟一群人一起做。"},{"n":"宇宙","k":["持續","超越","臨在"],"q":"我怎麼活在當下、繼續走？","u":"不急，持續走，走到最後會超越原本的自己。"}],"ROLE":{"main":["主印記","你本來的樣子","這是你天生的樣子和天賦，從這裡啟動自己。"],"an":["支持","支持你的力量","多用這個能力、多跟這類人合作，事情會比較順。"],"ap":["挑戰","你要練習的地方","一開始會卡，練過之後會變成你的加分；這類人也常讓你成長。"],"oc":["隱藏","你藏起來的能力","平常不太想被看到，但其實很強；打開它會很有力量，這類人也是你很好的合作夥伴。"],"gd":["引導","你下一步的方向","遇到選擇時往這個方向走，會越走越對。"]}},"lc":{"types":[null,{"n":"天生領袖","g":["敢開創","決策果斷","自信十足","堅持不懈","目標明確","肯扛責任"],"c":[],"need":[],"p":"庫克（蘋果執行長）","e":"金","soul":"決斷力、創造力"},{"n":"溫柔協調者","g":["懂你感受","好溝通","溫暖貼心","會照顧人","觀察入微","最佳輔助"],"c":[],"need":[],"p":"黃仁勳（輝達創辦人）","e":"水","soul":"溫柔洞察、溝通力"},{"n":"熱情行動派","g":["愛表達","有感染力","點子多","行動快","帶動氣氛","多才多藝"],"c":[],"need":[],"p":"馬雲（阿里巴巴創辦人）","e":"火","soul":"感染力、行動力"},{"n":"穩健築夢者","g":["愛規劃","擅長歸納","數字敏感","理財規劃","務實穩定","細心有序"],"c":[],"need":[],"p":"張忠謀（台積電創辦人）","e":"木","soul":"規劃力、實踐力"},{"n":"自由探索者","g":["適應力強","點子新穎","幽默有趣","敢嘗試","人脈廣","靈活變通"],"c":[],"need":[],"p":"楊致遠（Yahoo 創辦人）","e":"土","soul":"目標感、說故事"},{"n":"智慧療癒者","g":["投資天賦","金錢連結","外在豐盛","內在智慧","美感敏銳","療癒他人"],"c":[],"need":[],"p":"路易・威登（LVMH）","e":"金","soul":"審美、找問題能力"},{"n":"直覺觀察家","g":["深度思考","洞察力強","直覺敏銳","獨立自主","好奇心強","擅長分析"],"c":[],"need":[],"p":"伊隆・馬斯克（特斯拉創辦人）","e":"水","soul":"分析力、抽離觀察"},{"n":"使命實踐家","g":["商業思維強","懂商業策略","看得到大局","影響力強","目標導向","有領袖魅力"],"c":[],"need":[],"p":"張一鳴（字節跳動創辦人）","e":"火","soul":"承擔力、影響力"},{"n":"博愛夢想家","g":["機會多多","易被看見","包容力強","海納百川","熱心助人","感染力強"],"c":[],"need":[],"p":"貓王（搖滾之王）","e":"木","soul":"看得遠、包容心"}],"spiral":[null,"開創：敢起頭、先試做","連結：懂合作、會溝通","行動展現：敢表達、快行動","規劃布局：有條理、按步驟","方向與目標：會調整、找方向","洞察與解決問題：想周全、顧品質","邏輯與深入分析：看本質、做判斷","擴張與承擔：整合資源、扛成果","圓滿與利他：收尾、分享經驗"],"practice":[null,"這週主動起頭一件小事，先做再說","這週主動約一個人好好聊，練習說出自己的感受","這週公開分享一次自己的想法或作品","睡前花 3 分鐘，寫下明天最重要的 3 件事","寫下這個月最想達成的一個目標","遇到問題先寫下 3 個解法再行動","做決定前，先查一個資料、問一個專業的人","主動接下一件需要扛結果的事","把這週學到的一件事分享給別人"],"values":{"147":["務實主義","當下的好處結果"],"258":["理想主義","重視當下的感覺感受"],"369":["遠見主義","對未來規劃的價值"]},"years":[null,{"n":"種子年","s":"這一年是你人生新循環的開端。"},{"n":"灌溉年","s":"這一年需要你慢下來，學會連結與合作。"},{"n":"展現年","s":"這是一年開心動起來、讓自己被看見的時光。"},{"n":"扎根年","s":"這一年把根扎穩，為後面的成長打底。"},{"n":"轉向年","s":"這一年是調整方向、重新選擇的一年。"},{"n":"責任年","s":"這一年要扛起責任，也學會照顧好自己。"},{"n":"探索年","s":"這一年向內看，深入學習與思考。"},{"n":"成果年","s":"這一年努力開始有收穫，也要扛起更大的成果。"},{"n":"整理年","s":"這一年收尾、放下，準備進入下一圈。"}],"guiren":["178","573","674","279","167","775","371","347","797","472","257","786"],"wealthNote":"","energy":[["商機開發高手","123 213"],["商業談判之星","281 821 246 426"],["能力流動者","134 314"],["社交網路編織者","279 729"],["菁英圈影響者","573 753"],["友情／合作寶庫","797 977"],["投資規劃之星","696 966 369 639"],["人才孵化能量","562 652"],["洞察力天賦型","167 617"],["系統化擴展者","336"],["全球探索型靈魂","156 516"],["扎實累積財富型","178 718 786 876"],["魅力型影響者","235 325 382 832"],["資源聚合能量","292 922"],["經營智慧型","459 549 189 819"],["策略規劃高手","461 641 584 854"],["創新思維開發者","191 911"],["專業工匠能量","393 933 483 843"]],"money":[["156 516","離鄉越遠、財越旺",""],["461 641","理財高手、整理力強",""],["167 617","可白手起家",""],["562 652","存錢高手但捨不得花",""],["246 426","銷售能力強",""]],"wx":{"金":[1,6],"水":[2,7],"火":[3,8],"木":[4,9],"土":[5]},"wxDesc":{"金":"決斷、審美、找問題","水":"溝通、洞察、分析","火":"感染力、行動、承擔","木":"規劃、實踐、包容","土":"目標、說故事、穩定"}},"codes":{"112":{"t":"","kw":["資源匯聚","合作財來"],"L":[]},"123":{"t":"","kw":["講師","心直口快"],"L":[]},"134":{"t":"","kw":["嘮叨委屈","才藝閃耀"],"L":[]},"145":{"t":"","kw":["才華橫溢","精心策劃"],"L":[]},"156":{"t":"💰","kw":["財運","❤️環遊世界"],"L":[]},"167":{"t":"💰","kw":["開光嘴","慷慨花錢"],"L":[]},"178":{"t":"🔆","kw":["救世主","事業有成"],"L":[]},"189":{"t":"","kw":["成功之路","親力親為"],"L":[]},"191":{"t":"","kw":["領頭羊","獨行者"],"L":[]},"213":{"t":"","kw":["講師","察言觀色"],"L":[]},"224":{"t":"","kw":["傳教士","牧師"],"L":[]},"235":{"t":"","kw":["講師口才","巧舌如簧"],"L":[]},"246":{"t":"💰","kw":["銷售高手","隨機應變"],"L":[]},"257":{"t":"🔆","kw":["貴人","修同理心"],"L":[]},"268":{"t":"💰","kw":["銷售人才","胡吃海喝"],"L":[]},"279":{"t":"🔆","kw":["貴人成功","人見人愛"],"L":[]},"281":{"t":"","kw":["銷售冠軍","銷售巔峰"],"L":[]},"292":{"t":"","kw":["軍師","智謀軍師"],"L":[]},"314":{"t":"","kw":["多才多藝","才藝閃耀"],"L":[]},"325":{"t":"","kw":["講師口才","心口不一"],"L":[]},"336":{"t":"💰","kw":["財運","逢賭必輸"],"L":[]},"347":{"t":"🔆","kw":["會議營銷","精打細算"],"L":[]},"358":{"t":"","kw":["公關達人","易衝動"],"L":[]},"369":{"t":"💰","kw":["❤️投資理財","花錢"],"L":[]},"371":{"t":"🔆","kw":["貴人","思考型"],"L":[]},"382":{"t":"","kw":["鬧心","風風火火"],"L":[]},"393":{"t":"","kw":["才華學習","心靈手巧"],"L":[]},"415":{"t":"","kw":["才華橫溢","精心策劃"],"L":[]},"426":{"t":"💰","kw":["銷售高手","服務精神"],"L":[]},"437":{"t":"","kw":["會議營銷","聰明勤奮"],"L":[]},"448":{"t":"","kw":["軍師","紙上談兵"],"L":[]},"459":{"t":"","kw":["成功","心想事成"],"L":[]},"461":{"t":"💰","kw":["規劃","學霸"],"L":[]},"472":{"t":"🔆","kw":["貴人","異性緣好"],"L":[]},"483":{"t":"","kw":["專業才能","副手"],"L":[]},"494":{"t":"","kw":["企業家","學者精神"],"L":[]},"516":{"t":"💰","kw":["財運","方向感強"],"L":[]},"527":{"t":"🔆","kw":["貴人","刨根問底"],"L":[]},"538":{"t":"","kw":["公關達人","企業領航"],"L":[]},"549":{"t":"","kw":["成功","計劃目標"],"L":[]},"551":{"t":"","kw":["成功","懷舊執著"],"L":[]},"562":{"t":"💰","kw":["守財","財富守護"],"L":[]},"573":{"t":"🔆","kw":["貴人","❤️高端權貴人脈"],"L":[]},"584":{"t":"","kw":["轉型","鬧心"],"L":[]},"595":{"t":"","kw":["主宰","帝王"],"L":[]},"617":{"t":"💰","kw":["開光嘴","慷慨花錢"],"L":[]},"628":{"t":"💰","kw":["銷售人才","講師"],"L":[]},"639":{"t":"💰","kw":["❤️投資理財","花錢"],"L":[]},"641":{"t":"💰","kw":["規劃","求知慾強"],"L":[]},"652":{"t":"💰","kw":["守財","財富守護"],"L":[]},"663":{"t":"💰","kw":["財運","花錢"],"L":[]},"674":{"t":"🔆","kw":["幸運","公關"],"L":[]},"685":{"t":"💰","kw":["修功德","轉運"],"L":[]},"696":{"t":"💰","kw":["點石成金","善財童子"],"L":[]},"718":{"t":"🔆","kw":["救世主","事業有成"],"L":[]},"729":{"t":"🔆","kw":["貴人成功","人見人愛"],"L":[]},"731":{"t":"🔆","kw":["貴人","易沒耐性"],"L":[]},"742":{"t":"🔆","kw":["貴人","計劃未來"],"L":[]},"753":{"t":"🔆","kw":["學會互利互惠","❤️高端權貴人脈"],"L":[]},"764":{"t":"🔆","kw":["幸運","公關高手"],"L":[]},"775":{"t":"🔆","kw":["貴人","異性緣好"],"L":[]},"786":{"t":"🔆","kw":["貴人","承受壓力"],"L":[]},"797":{"t":"🔆","kw":["貴人運極強","高管"],"L":[]},"819":{"t":"","kw":["成功之路","完美主義"],"L":[]},"821":{"t":"","kw":["銷售冠軍","銷售巔峰"],"L":[]},"832":{"t":"","kw":["鬧心","情緒化"],"L":[]},"843":{"t":"","kw":["專業能力","副手"],"L":[]},"854":{"t":"","kw":["轉型","想多做少"],"L":[]},"865":{"t":"💰","kw":["修心法","有信仰"],"L":[]},"876":{"t":"🔆","kw":["貴人","承受壓力"],"L":[]},"887":{"t":"🔆","kw":["領袖","鬧心"],"L":[]},"898":{"t":"","kw":["企業家","賺正財"],"L":[]},"911":{"t":"","kw":["領頭羊","靠自己"],"L":[]},"922":{"t":"","kw":["❤️資源整合","智謀軍師"],"L":[]},"933":{"t":"","kw":["才華","心靈手巧"],"L":[]},"944":{"t":"","kw":["企業家","現學現賣"],"L":[]},"955":{"t":"","kw":["主宰","帝王"],"L":[]},"966":{"t":"💰","kw":["點石成金","智慧滿滿"],"L":[]},"977":{"t":"🔆","kw":["貴人運極強","易被提拔"],"L":[]},"988":{"t":"","kw":["企業家","鑽牛角尖"],"L":[]},"999":{"t":"","kw":["成功","專心專一"],"L":[]}}};
+const {COL,DIR,FIELD,S,T,ROLE}=D.maya,LC=D.lc,CODES=D.codes;
+const IG='https://www.instagram.com/chrisweiche1006/';
+const CTA=(t)=>FULL?'':`<a class="cta" href="${IG}" target="_blank" rel="noopener">${t||'想知道完整的意思、適合的天賦和方向？IG 私訊 Chen「命盤」，幫你完整解盤'}</a>`;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const md=(a,n)=>((a%n)+n)%n;
+// ---------- 馬雅曆 ----------
+const isLeap=y=>(y%4==0&&y%100!=0)||y%400==0;const lc=y=>Math.floor(y/4)-Math.floor(y/100)+Math.floor(y/400);
+function dn(y,m,d){if(m==2&&d==29)d=28;return Math.round(Date.UTC(y,m-1,d)/864e5)-(lc(y-1)+(isLeap(y)&&m>2?1:0))}
+const BASE=dn(1987,7,26);
+const kinOf=(y,m,d)=>md(33+dn(y,m,d)-BASE,260)+1;
+const sealOf=k=>md(k-1,20)+1,toneOf=k=>md(k-1,13)+1;
+const kinST=(s,t)=>{for(let k=1;k<=260;k++)if(sealOf(k)==s&&toneOf(k)==t)return k};
+const wrap=s=>md(s-1,20)+1;
+function oracle(k){const s=sealOf(k),t=toneOf(k);let a=19-s;if(a<=0)a+=20;const go=[8,0,12,4,16][t%5];
+ return {main:k,an:kinST(a,t),ap:kinST(wrap(s+10),t),oc:kinST(21-s,14-t),gd:kinST(wrap(s+go),t)}}
+const name=k=>`${T[toneOf(k)].n}的${S[sealOf(k)].n}`;
+const glyph=k=>{const x=S[sealOf(k)];return `<div class="g c-${x.c}">${x.ch}</div>`};
+const fieldOf=s=>Object.keys(FIELD).find(f=>FIELD[f].includes(s));
+function tile(k,r){return `<div class="t ${r=='main'?'main':''}" data-r="${r}" tabindex="0"><div class="r">${ROLE[r][0]}</div>${glyph(k)}<div class="n">${name(k)}</div><div class="r">Kin ${k}</div></div>`}
+function sealCard(k,role){const s=sealOf(k),t=toneOf(k),x=S[s],tn=T[t],d=DIR[x.c],r=role?ROLE[role]:null;
+ return `<div class="card"><div class="head">${glyph(k)}<div><div class="mute">${r?r[0]+'｜'+r[1]:'Kin '+k}</div><h3>${name(k)}（Kin ${k}）</h3><span class="tag">${x.p}</span><span class="tag">${COL[x.c]}色・${d[0]}・${d[1]}</span><span class="tag">${fieldOf(s)}</span></div></div>
+ ${r?`<div class="use"><b>這個圖騰怎麼用：</b>${r[2]}<br>你的調性是「${tn.n}」：${tn.u}${x.my?'<br>'+x.my:''}</div>`:''}
+ <details open><summary>這個圖騰的你</summary><ul>${x.notes.map(n=>`<li>${n}</li>`).join('')}</ul>${x.hi?`<p><b>高頻：</b>${x.hi}　<b>低頻：</b>${x.lo}</p>`:''}${x.job?`<p><b>適合：</b>${x.job}</p>`:''}${x.fr?`<p><b>別人怎麼跟你相處最舒服：</b>${x.fr}</p>`:''}</details>
+ <details><summary>圖騰關鍵字</summary><p><b>${x.k.join('・')}</b>（你的行動是${x.k[0]}，力量是${x.k[1]}，本質是${x.k[2]}）。</p><p>調性「${tn.n}」：${tn.k.join('・')}。常問自己：${tn.q}</p><p>${COL[x.c]}色（${d[0]}・${d[1]}）：${d[2]}。${d[3]}</p></details></div>`}
+// ---------- 生命密碼 ----------
+const ds=n=>String(n).split('').reduce((a,b)=>a+ +b,0);
+const red=(a,b)=>{let s=a+b;if(s==0)return 5;while(s>9)s=ds(s);return s};
+function chart(y,m,d){const p2=n=>String(n).padStart(2,'0'),dd=p2(d),mm=p2(m),yy=String(y).padStart(4,'0');
+ const c={};c.D=red(+dd[0],+dd[1]);c.E=red(+mm[0],+mm[1]);c.F=red(+yy[0],+yy[1]);c.G=red(+yy[2],+yy[3]);
+ c.B=red(c.D,c.E);c.C=red(c.F,c.G);c.A=red(c.B,c.C);c.I=red(c.D,c.B);c.J=red(c.E,c.B);c.H=red(c.I,c.J);
+ c.L=red(c.F,c.C);c.M=red(c.G,c.C);c.K=red(c.L,c.M);c.O=red(c.A,c.C);c.P=red(c.A,c.B);c.N=red(c.O,c.P);
+ c.codes=[['事業聯合碼','父親基因：對外、不熟的人看到的你','DEB'],['家庭聯合碼','母親基因：對內、熟悉的人看到的你','FGC'],['主性格聯合碼','人生方向（坐鎮碼）','BCA'],['青年運程','21～40 歲：工作、朋友、工作類型','IJH'],['壯年運程','41～60 歲：事業、發展、下屬、子女','OPN'],['晚年運程','61 歲以後：家庭、財富','LMK']].map(([n,s,k])=>({n,s,code:k.split('').map(x=>c[x]).join('')}));
+ const all='ABCDEFGHIJKLMNOP'.split('').map(x=>c[x]);c.has=[1,2,3,4,5,6,7,8,9].filter(n=>all.includes(n));c.miss=[1,2,3,4,5,6,7,8,9].filter(n=>!all.includes(n));
+ c.water=all.some(n=>n==2||n==7)&&all.some(n=>n==3||n==8);c.raw=[dd,mm,yy.slice(0,2),yy.slice(2)];
+ c.val=['147','258','369'].find(g=>g.includes(c.A));return c}
+const yearNum=(m,d,y)=>{let s=ds(String(m)+String(d)+String(y));while(s>9)s=ds(s);return s||9};
+function triSVG(c){const T=(x,y,v,sz,w,f)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${sz||30}" font-weight="${w||900}" fill="${f||'currentColor'}">${v}</text>`;
+ let s=`<svg class="tri" viewBox="0 0 400 330" role="img" aria-label="生命密碼三角形" style="max-width:420px;margin:auto">`;
+ s+=`<g stroke="currentColor" stroke-width="2.5" fill="none"><path d="M200 30 L370 280 L30 280 Z"/><line x1="138" y1="121" x2="262" y2="121"/><line x1="90" y1="192" x2="310" y2="192"/><line x1="200" y1="121" x2="200" y2="280"/></g>`;
+ s+=T(200,100,c.A,38,900,'var(--gold)');
+ s+=T(160,170,c.C)+T(240,170,c.B);
+ s+=T(115,250,c.F)+T(165,250,c.G)+T(235,250,c.E)+T(285,250,c.D);
+ s+=T(115,312,c.raw[2],20,500)+T(165,312,c.raw[3],20,500)+T(235,312,c.raw[1],20,500)+T(285,312,c.raw[0],20,500);
+ s+=T(62,150,`${c.K} = ${c.L} ${c.M}`,24,700)+T(338,150,`${c.I} ${c.J} = ${c.H}`,24,700);
+ return s+'</svg>'}
+const wxOf=n=>Object.keys(LC.wx).find(k=>LC.wx[k].includes(n));
+const GEN={木:'火',火:'土',土:'金',金:'水',水:'木'},KE={木:'土',土:'水',水:'火',火:'金',金:'木'};
+const WXC={金:'#c79a3c',水:'#2f6fd0',火:'#d6453a',木:'#3f9a5a',土:'#a07a4a'};
+const energyOf=code=>(LC.energy.find(e=>e[1].split(' ').includes(code))||[])[0];
+const moneyOf=code=>LC.money.find(m=>m[0].split(' ').includes(code));
+function wxRel(a,b){if(a==b)return ['同五行','你們是同一種能量，很懂彼此，也容易在同一個地方卡住。'];const g=(x,y)=>['相生',`${x}生${y}：${x}的人會滋養、推動${y}的人，像父母一樣給支持。`],k=(x,y)=>['相剋',`${x}剋${y}：像朋友互相制約，${x}的人會管到${y}的人，會磨，但也會逼對方成長。`];return GEN[a]==b?g(a,b):GEN[b]==a?g(b,a):KE[a]==b?k(a,b):k(b,a)}
+function codeCard(cd){const x=CODES[cd.code]||{t:'',kw:[],L:[]};const flag=x.t=='💰'?'<span class="tag">財富碼</span>':x.t=='🔆'?'<span class="tag">貴人碼</span>':'';
+ const en=energyOf(cd.code),mo=moneyOf(cd.code);
+ return `<div class="card"><div class="mute">${cd.n}｜${cd.s}</div><div class="code">${cd.code}</div>${flag}${en?`<span class="tag">能量特質：${en}</span>`:''}${mo?`<span class="tag">金錢天線：${mo[1]}</span>`:''}${FULL&&mo?`<div class="use">${mo[2]}</div>`:''}<p>${x.kw.join('、')}${FULL?'':'⋯'}</p>${x.L.length?`<ul>${x.L.map(l=>`<li>${l}</li>`).join('')}</ul>`:''}</div>`}
+function typeCard(n,title){const t=LC.types[n];return `<div class="card"><div class="head"><div class="big">${n}</div><div><div class="mute">${title||'你是'}</div><h3>${n} 號人｜${t.n}</h3><span class="mute">代表人：${t.p}</span></div></div>
+ <p><span class="tag" style="background:${WXC[t.e]};color:#fff">五行 ${t.e}</span></p><p><b>靈魂天賦：</b>${t.soul}</p>${t.trait?`<p><b>性格特質（正／負）：</b>${t.trait}</p>`:''}${t.desire?`<p><b>靈魂渴望：</b>${t.desire}</p>`:''}<p><b>優勢：</b>${t.g.join('、')}</p>${t.c.length?`<p><b>挑戰：</b>${t.c.join('、')}</p>`:''}${t.need.length?`<p><b>內在需求：</b>${t.need.join('、')}</p>`:''}</div>`}
+// ---------- 合盤 ----------
+function mayaRel(k1,k2){const a=sealOf(k1),b=sealOf(k2),o1=oracle(k1),o2=oracle(k2);const r=[];
+ if(a==b)r.push(['同一個圖騰','你們很像，一看就懂對方，也容易看到自己不喜歡的那一面。']);
+ if(sealOf(o1.an)==b)r.push(['支持關係','對方是你的支持力量：一起做事很順，互相補位。']);
+ if(sealOf(o1.ap)==b)r.push(['挑戰關係','對方會刺激你成長：一開始容易卡，磨合後會變成最強的搭檔。']);
+ if(sealOf(o1.oc)==b)r.push(['隱藏關係','對方能打開你藏起來的能力：很深的緣分，常常不用多說就懂。']);
+ if(sealOf(o1.gd)==b)r.push(['引導關係','對方是你的引導：跟著對方，你會找到下一步。']);
+ if(sealOf(o2.gd)==a)r.push(['你引導對方','你是對方的引導：你走在前面，對方會跟著你成長。']);
+ if(S[a].c==S[b].c&&a!=b)r.push(['同顏色','你們的能量方向一樣，做事節奏相近。']);
+ if(!r.length)r.push(['互補關係','你們用不同的方式看世界，互相學習會很有收穫。']);
+ return r}
+// ===== 紫微斗數（飛星派：生年四化＋宮干飛化＋自化、大限、流年）=====
+const GAN='甲乙丙丁戊己庚辛壬癸',ZHI='子丑寅卯辰巳午未申酉戌亥';
+const HOURS=['子時 23–01','丑時 01–03','寅時 03–05','卯時 05–07','辰時 07–09','巳時 09–11','午時 11–13','未時 13–15','申時 15–17','酉時 17–19','戌時 19–21','亥時 21–23'];
+const PAL=['命宮','兄弟宮','夫妻宮','子女宮','財帛宮','疾厄宮','遷移宮','交友宮','官祿宮','田宅宮','福德宮','父母宮'];
+const PW={命宮:'你自己',兄弟宮:'兄弟姊妹、夥伴',夫妻宮:'感情、另一半',子女宮:'孩子、學生、桃花',財帛宮:'錢、賺錢方式',疾厄宮:'身體、壓力',遷移宮:'出外、外面的機會',交友宮:'朋友、同事、客人',官祿宮:'工作、事業',田宅宮:'家、房子、存錢',福德宮:'心情、興趣、福氣',父母宮:'父母、長輩、上司'};
+const PD={命宮:'你的個性、天生的樣子、一生的主軸',兄弟宮:'兄弟姊妹、合作夥伴、同輩朋友，也是現金週轉',夫妻宮:'你在感情裡的模式、另一半的樣子',子女宮:'孩子、學生、桃花、合夥，也是你的創造力',財帛宮:'賺錢的方式、用錢習慣、理財觀念',疾厄宮:'身體狀況、壓力反應，也是你內在的性子',遷移宮:'出外運、在外面的表現、別人眼中的你',交友宮:'朋友、同事、下屬、客人，人際的品質',官祿宮:'工作方式、適合的事業方向、做事態度',田宅宮:'家庭、房產、住的環境，也是你的財庫',福德宮:'精神狀態、興趣、內心快樂的來源、福氣',父母宮:'父母、長輩、上司、讀書與文書運'};
+const STAR={紫微:['帝王星','有主見、要面子、想當家作主','需要被尊重，太在意面子時容易孤高'],天機:['智慧星','腦筋動得快、善謀劃、愛思考','容易想太多、心定不下來'],太陽:['博愛星','熱情大方、愛照顧人、付出不求回報','容易操心、累到自己'],武曲:['財星','務實果斷、重結果、對錢敏感','個性直、感情表達比較硬'],天同:['福星','溫和隨性、懂享受、人緣好','遇到事情想躲，要練主動'],廉貞:['次桃花星','有魅力、有原則、好勝','情緒強烈、愛恨分明'],天府:['財庫星','穩重、會守成、有包容力','重安全感，有時不夠積極'],太陰:['富星、母性','溫柔細膩、重家、愛美','心思敏感、容易多想'],貪狼:['慾望之星','多才多藝、交際手腕好、桃花旺','興趣太廣，容易貪多'],巨門:['口才之星','觀察力強、能言善辯、愛追根究柢','容易口舌是非、多疑'],天相:['印星','熱心公正、愛幫忙、重形象','容易被環境影響、難拒絕人'],天梁:['蔭星','有長輩緣、愛照顧人、逢凶化吉','容易愛說教、管太多'],七殺:['將星','衝勁強、敢冒險、獨立','不愛被管，起伏比較大'],破軍:['開創星','敢破舊立新、喜歡變化','衝動，常常先破後成']};
+const MINOR=['文昌','文曲','左輔','右弼','天魁','天鉞','祿存','擎羊','陀羅'];
+const MINOR_D={文昌:'讀書、文書、考試',文曲:'口才、才藝',左輔:'助力、貴人',右弼:'助力、貴人',天魁:'陽貴人（男性、長輩）',天鉞:'陰貴人（女性、機會）',祿存:'財祿、守財',擎羊:'衝勁、硬碰硬',陀羅:'拖延、糾結'};
+// 四化表（飛星派常用；庚＝陽武陰同）
+const SIHUA={甲:['廉貞','破軍','武曲','太陽'],乙:['天機','天梁','紫微','太陰'],丙:['天同','天機','文昌','廉貞'],丁:['太陰','天同','天機','巨門'],戊:['貪狼','太陰','右弼','天機'],己:['武曲','貪狼','天梁','文曲'],庚:['太陽','武曲','太陰','天同'],辛:['巨門','太陽','文曲','文昌'],壬:['天梁','紫微','左輔','武曲'],癸:['破軍','巨門','太陰','貪狼']};
+const HUA=['祿','權','科','忌'];
+const HUA_D={祿:'緣分、好處、順利、喜歡',權:'掌控、用力、競爭、主導',科:'名聲、貴人、條理、好溝通',忌:'在意、放不下、卡關，也是最用心的地方'};
+const flyTxt=(h,a,b)=>({祿:`${a}的好處和緣分，會給到「${b}」，在這裡比較順、也捨得`,權:`${a}會在「${b}」用力、想主導`,科:`${a}在「${b}」講道理、顧形象，也容易有貴人`,忌:`${a}最在意、最放不下的是「${b}」，這是要修的課題`})[h];
+const NAYIN='金火木土金火水土金木水土火木水金火木土金火水土金木水土火木水';
+const JU={水:2,木:3,金:4,土:5,火:6};
+const md12=n=>((n%12)+12)%12;
+function lunarOf(y,m,d){const p=new Intl.DateTimeFormat('en-u-ca-chinese',{year:'numeric',month:'numeric',day:'numeric',timeZone:'UTC'}).formatToParts(new Date(Date.UTC(y,m-1,d,12)));const g=t=>(p.find(x=>x.type==t)||{}).value;const mv=g('month')||'';
+ return {y:+(g('relatedYear')||g('year')),m:parseInt(mv),leap:/bis/.test(mv),d:+g('day')}}
+function ziwei(y,m,d,h,sex){const L=lunarOf(y,m,d);let lm=L.m;if(L.leap&&L.d>15)lm=lm%12+1;
+ const ys=md12(L.y-4)%10,yb=md12(L.y-4);
+ const ming=md12(2+(lm-1)-h),shen=md12(2+(lm-1)+h);
+ const tigerStart=[2,4,6,8,0][ys%5];const stemOf=b=>(tigerStart+md12(b-2))%10;
+ let ji=0;for(let k=0;k<60;k++)if(k%10==stemOf(ming)&&k%12==ming){ji=k;break}
+ const wx=NAYIN[Math.floor(ji/2)],ju=JU[wx];
+ let x=0;while((L.d+x)%ju)x++;const q=(L.d+x)/ju;let z=md12(2+q-1+(x%2?-x:x));
+ const S={};const put=(n,b)=>{S[n]=md12(b)};
+ put('紫微',z);put('天機',z-1);put('太陽',z-3);put('武曲',z-4);put('天同',z-5);put('廉貞',z-8);
+ const f=md12(4-z);put('天府',f);put('太陰',f+1);put('貪狼',f+2);put('巨門',f+3);put('天相',f+4);put('天梁',f+5);put('七殺',f+6);put('破軍',f+10);
+ put('文昌',10-h);put('文曲',4+h);put('左輔',4+lm-1);put('右弼',10-(lm-1));
+ const lu=[2,3,5,6,5,6,8,9,11,0][ys];put('祿存',lu);put('擎羊',lu+1);put('陀羅',lu-1);
+ const KY=[[1,7],[0,8],[11,9],[11,9],[1,7],[0,8],[1,7],[6,2],[3,5],[3,5]][ys];put('天魁',KY[0]);put('天鉞',KY[1]);
+ const yearHua={};SIHUA[GAN[ys]].forEach((s,i)=>yearHua[s]=HUA[i]);
+ const pal=[];for(let i=0;i<12;i++){const b=md12(ming-i);pal.push({i,name:PAL[i],b,stem:stemOf(b),major:Object.keys(STAR).filter(s=>S[s]==b),minor:MINOR.filter(s=>S[s]==b)})}
+ const palOfB=b=>pal.find(p=>p.b==b);
+ const fwd=(ys%2==0)==(sex=='男');
+ pal.forEach(p=>{const k=fwd?md12(p.b-ming):md12(ming-p.b);p.dec=[ju+10*k,ju+10*k+9]});
+ const fly=p=>SIHUA[GAN[p.stem]].map((s,i)=>{const t=palOfB(S[s]);return {hua:HUA[i],star:s,to:t,self:t.b==p.b}});
+ return {L,lm,ys,yb,ming,shen,ju,wx,S,pal,palOfB,yearHua,fly,fwd}}
+const STARS_OF=p=>p.major.length?p.major:null;
+function starLine(p,Z){const opp=Z.palOfB(md12(p.b+6));const ms=p.major.length?p.major:opp.major;const borrow=!p.major.length;
+ return {ms,borrow,txt:ms.length?`${borrow?`本宮沒有主星（空宮），借對宮${opp.name}的${ms.join('、')}來看，比較容易受環境影響。`:''}${ms.map(s=>`<b>${s}</b>（${STAR[s][0]}）：${STAR[s][1]}；要注意${STAR[s][2]}。`).join('<br>')}`:'本宮和對宮都沒有主星，看四化和輔星。'}}
+const huaTag=(s,Z)=>Z.yearHua[s]?`<sup style="color:var(--red);font-weight:900">${Z.yearHua[s]}</sup>`:'';
+function zwGrid(Z,nowAge,flowB){const POS={5:[1,1],6:[1,2],7:[1,3],8:[1,4],9:[2,4],10:[3,4],11:[4,4],0:[4,3],1:[4,2],2:[4,1],3:[3,1],4:[2,1]};
+ let s=`<div class="zwg">`;
+ for(const p of Z.pal){const [r,c]=POS[p.b];const on=nowAge>=p.dec[0]&&nowAge<=p.dec[1];
+  s+=`<div class="zc${p.b==Z.ming?' zm':''}" style="grid-row:${r};grid-column:${c}"><div class="zs">${p.major.map(x=>`<b>${x}${huaTag(x,Z)}</b>`).join(' ')||'<span class="mute">空宮</span>'}</div><div class="zn">${p.minor.map(x=>x+(Z.yearHua[x]?`<sup style="color:var(--red)">${Z.yearHua[x]}</sup>`:'')).join(' ')}</div><div class="zb"><span>${GAN[p.stem]}${ZHI[p.b]}</span><b>${p.name.replace('宮','')}${p.b==Z.shen?'・身':''}</b></div><div class="zd${on?' zon':''}">${p.dec[0]}–${p.dec[1]}${flowB==p.b?' 流年':''}</div></div>`}
+ s+=`<div class="zcen"><b>${GAN[Z.ys]}${ZHI[Z.yb]}年 農曆${Z.L.m}月${Z.L.d}日</b><br>${Z.wx}${'二三四五六'[Z.ju-2]}局・${Z.fwd?'順行':'逆行'}<br>命宮在${ZHI[Z.ming]}・身宮在${ZHI[Z.shen]}<br><span class="mute">紅字＝生年四化</span></div></div>`;return s}
+function zwRender(v,out,cur,age,ny){if(cur.h==null||cur.h<0){out.innerHTML=`<div class="card"><h3>紫微斗數要出生時辰</h3><p>請在上面選出生時辰和性別，再按「看命盤」。</p></div>`;return}
+ const Z=cur.zw,mingP=Z.pal[0],ml=starLine(mingP,Z);const fy=ny,fs=md12(fy-4)%10,fb=md12(fy-4),fp=Z.palOfB(fb);
+ if(v=='chart'){out.innerHTML=zwGrid(Z,age,fb)+`<div class="card"><h3>你的命宮：${ml.ms.join('、')||'空宮'}</h3><p>${ml.txt}</p></div>`
+  +`<div class="card"><h3>生年四化：天生帶著的四股力量</h3>${Object.entries(Z.yearHua).map(([s,h])=>{const p=Z.palOfB(Z.S[s]);return `<p><b>化${h}・${s}</b> 在<b>${p.name}</b>：${FULL?flyTxt(h,'你這輩子',PW[p.name]):HUA_D[h].split('、')[0]+'在'+PW[p.name]}</p>`}).join('')}</div>`
+  +`<div class="card"><h3>${fy} 年流年</h3><p>今年流年命宮走到<b>${ZHI[fb]}</b>，是你本命的<b>${fp.name}</b>，今年的重心在「${PW[fp.name]}」。</p></div>`+CTA('紫微十二宮、四化怎麼飛、今年要注意什麼，IG 私訊 Chen「紫微」完整解盤')}
+ if(v=='pal')out.innerHTML=`<p class="mute">每一宮的主星，說的是你人生那一塊的樣子；紅字是生年四化。</p>`+Z.pal.map(p=>{const l=starLine(p,Z);return `<div class="card"><div class="mute">${GAN[p.stem]}${ZHI[p.b]}｜${PD[p.name]}</div><h3>${p.name}${p.b==Z.shen?'（身宮）':''}：${p.major.map(s=>s+huaTag(s,Z)).join('、')||'空宮'}</h3><p>${l.txt}</p>${p.minor.length?`<p class="mute">輔星：${p.minor.map(s=>`${s}（${MINOR_D[s]}）${Z.yearHua[s]?'化'+Z.yearHua[s]:''}`).join('、')}</p>`:''}${Object.keys(Z.yearHua).filter(s=>Z.S[s]==p.b).map(s=>`<div class="use">生年化${Z.yearHua[s]}在這一宮：${PW[p.name]}是你天生的「${HUA_D[Z.yearHua[s]]}」。</div>`).join('')}</div>`}).join('');
+ if(v=='fly')out.innerHTML=`<div class="card"><h3>飛星怎麼看</h3><p>每一宮都有自己的天干（宮干），宮干會讓四顆星化祿、化權、化科、化忌，「飛」到別的宮。A 宮飛化忌到 B 宮，意思是 A 這件事最在意、最放不下的是 B。飛回自己這一宮叫「自化」：來得快、去得快，自己消化掉。</p><p class="mute">祿＝${HUA_D.祿}｜權＝${HUA_D.權}｜科＝${HUA_D.科}｜忌＝${HUA_D.忌}</p></div>`
+  +Z.pal.map(p=>`<details class="card" ${p.i==0?'open':''}><summary>${p.name}（${GAN[p.stem]}干）飛出去</summary><ul>${Z.fly(p).map(f=>`<li><b>${f.star}化${f.hua} → ${f.self?'自化':f.to.name}</b>：${f.self?`${PW[p.name]}的${HUA_D[f.hua].split('、')[0]}會自己消化掉，來得快、去得快`:flyTxt(f.hua,PW[p.name],PW[f.to.name])}</li>`).join('')}</ul></details>`).join('');
+ if(v=='dec'){out.innerHTML=`<p class="mute">大限是每 10 年走一個宮（虛歲），那 10 年的主題就是那一宮的事。</p><div class="scroll"><table class="stack"><thead><tr><th>年齡</th><th>走到</th><th>主星</th><th>這十年的主題</th></tr></thead><tbody>${[...Z.pal].sort((a,b)=>a.dec[0]-b.dec[0]).map(p=>{const on=age>=p.dec[0]&&age<=p.dec[1];const l=starLine(p,Z);return `<tr class="${on?'now':''}"><td>${p.dec[0]}–${p.dec[1]} 歲</td><td>${p.name}</td><td>${l.ms.join('、')||'—'}${l.borrow?'（借）':''}</td><td>${PD[p.name]}</td></tr>`}).join('')}</tbody></table></div>`;
+  const dp=Z.pal.find(p=>age>=p.dec[0]&&age<=p.dec[1]);if(dp){const l=starLine(dp,Z);out.innerHTML+=`<div class="card"><h3>你現在的大限（${dp.dec[0]}–${dp.dec[1]} 歲）：走${dp.name}</h3><p>這十年的主題是「${PD[dp.name]}」。</p><p>${l.txt}</p><h3 style="margin-top:12px">這十年的四化（大限宮干 ${GAN[dp.stem]}）</h3><ul>${Z.fly(dp).map(f=>`<li><b>大限化${f.hua}（${f.star}）入本命${f.to.name}</b>：${({祿:'這十年的好機會、好緣分在',權:'這十年要用力、會掌權的地方在',科:'這十年有名聲、有貴人的地方在',忌:'這十年最要用心、容易卡的地方在'})[f.hua]}「${PW[f.to.name]}」</li>`).join('')}</ul></div>`}}
+ if(v=='year'){const yh=SIHUA[GAN[fs]];const yrs=[fy,fy+1];
+  out.innerHTML=yrs.map(Y=>{const s=md12(Y-4)%10,b=md12(Y-4),p=Z.palOfB(b),l=starLine(p,Z),hs=SIHUA[GAN[s]];const ji=Z.palOfB(Z.S[hs[3]]),lu=Z.palOfB(Z.S[hs[0]]);
+   return `<div class="card"><h3>${Y} 年（${GAN[s]}${ZHI[b]}年，虛歲 ${Y-Z.L.y+1}）</h3><p>流年命宮走到<b>${ZHI[b]}</b>＝本命<b>${p.name}</b>：今年的重心在「${PW[p.name]}」。${l.ms.length?`流年命宮主星 ${l.ms.join('、')}：${l.ms.map(x=>STAR[x][1]).join('；')}。`:''}</p>
+   <div class="use"><b>今年要注意：</b>流年化忌（${hs[3]}）進本命<b>${ji.name}</b>，「${PW[ji.name]}」是今年最容易卡、最要用心的地方。<br><b>今年的好運：</b>流年化祿（${hs[0]}）進本命<b>${lu.name}</b>，「${PW[lu.name]}」是今年的機會和好緣分。</div>
+   <ul>${hs.map((st,i)=>{const t=Z.palOfB(Z.S[st]);return `<li>流年化${HUA[i]}・${st} → 本命${t.name}：${({祿:'機會、好緣分',權:'要用力、會掌權',科:'有名聲、貴人、好溝通',忌:'在意、卡關、要用心'})[HUA[i]]}在「${PW[t.name]}」${Z.yearHua[st]?`（又碰到生年化${Z.yearHua[st]}，力量加倍）`:''}</li>`}).join('')}</ul>
+   <p class="mute">流年十二宮：${PAL.map((n,i)=>`流年${n.replace('宮','')}＝本命${Z.palOfB(md12(b-i)).name.replace('宮','')}`).join('、')}</p></div>`}).join('')}
+}
+
+let cur=null,two=null,mt='maya',st={maya:'five',lc:'main',zw:'chart',pair:'pair',about:'about'};
+const MT=[['maya','馬雅曆'],['lc','生命密碼'],['zw','紫微'],['pair','合盤'],['about','關於']];
+const STABS={maya:[['five','五個圖騰'],['wave','波符'],['year','流年']].concat(FULL?[['all','二十圖騰'],['tone','十三調性']]:[]),lc:[['main','幾號人'],['codes','聯合碼'],['spiral','有／缺數'],['year','流年']].concat(FULL?[['types','九種人']]:[]),zw:FULL?[['chart','命盤'],['pal','十二宮'],['fly','四化飛星'],['dec','大限'],['year','流年']]:[['chart','命盤']],pair:[],about:[]};
+function render(){if(!cur)return;const o=oracle(cur.k),c=cur.c;
+ $('cross').innerHTML=`<div></div>${tile(o.gd,'gd')}<div></div>${tile(o.ap,'ap')}${tile(o.main,'main')}${tile(o.an,'an')}<div></div>${tile(o.oc,'oc')}<div></div>`;
+ $('tri').innerHTML=triSVG(c);if(FULL){$('cb').hidden=false;$('codesb').innerHTML=`<table><tbody>${c.codes.map(x=>`<tr><td>${x.n}</td><td class="code" style="font-size:20px">${x.code}${(CODES[x.code]||{}).t||''}</td></tr>`).join('')}</tbody></table><p class="mute">主性格 ${c.A}・限制碼 ${c.B}・行動力碼 ${c.C}<br>有：${c.has.join('、')}　缺：${c.miss.join('、')||'無'}${c.water?'<br>水火沖':''}</p>`}
+ $('who').textContent=`${cur.nm||'你'}｜${cur.y}/${cur.m}/${cur.d}｜馬雅 Kin ${cur.k} ${name(cur.k)}｜生命密碼 ${c.A} 號人（${LC.types[c.A].n}）${cur.zw?`｜紫微命宮 ${starLine(cur.zw.pal[0],cur.zw).ms.join('、')||'空宮'}`:''}`;
+ $('mtabs').innerHTML=MT.map(([id,n])=>`<button role="tab" aria-selected="${mt==id}" data-m="${id}">${n}</button>`).join('');
+ const sb=STABS[mt];$('stabs').innerHTML=sb.length>1?sb.map(([id,n])=>`<button role="tab" aria-selected="${st[mt]==id}" data-s="${id}">${n}</button>`).join(''):'';
+ const v=st[mt],out=$('out');const now=new Date(),ny=now.getFullYear();
+ const age=ny-cur.y-((now.getMonth()+1<cur.m||(now.getMonth()+1==cur.m&&now.getDate()<cur.d))?1:0);
+ if(mt=='maya'){
+  if(v=='five')out.innerHTML=`<p class="mute">中間是主印記，上面引導、右邊支持、左邊挑戰、下面隱藏。</p>`+['main','an','ap','oc','gd'].map(r=>sealCard(o[r],r)).join('')+CTA();
+  if(v=='wave'){const s0=cur.k-toneOf(cur.k)+1,x=S[sealOf(s0)];out.innerHTML=`<div class="card"><div class="head">${glyph(s0)}<div><div class="mute">波符（人生大主題）</div><h3>${x.n}波符</h3></div></div><p>你生在<b>${x.n}波符</b>的第 ${toneOf(cur.k)} 天，人生大主題帶著「${x.p}」：${x.k.join('・')}。</p>${x.my?`<div class="use">${x.my}</div>`:''}
+  ${FULL?`<div class="scroll"><table class="stack"><thead><tr><th>調性</th><th>圖騰</th><th>這一步在做什麼</th></tr></thead><tbody>${Array.from({length:13},(_,i)=>{const k=md(s0-1+i,260)+1;return `<tr class="${k==cur.k?'now':''}"><td>${i+1} ${T[i+1].n}</td><td><span class="dot c-${S[sealOf(k)].c}"></span>${S[sealOf(k)].n}（Kin ${k}）</td><td>${T[i+1].q}</td></tr>`}).join('')}</tbody></table></div>`:''}</div>`+CTA()}
+  if(v=='year'){const yk=md(cur.k-1+105*age,260)+1,yo=oracle(yk);
+   out.innerHTML=`<div class="card"><h3>今年馬雅流年（${age} 歲，${cur.y+age}/${cur.m}/${cur.d} 起）</h3><p>今年是 <b>${name(yk)}</b>（Kin ${yk}）。每過一次生日換一個流年，52 歲會回到出生的印記。</p><div class="use"><b>今年重點：</b>${T[toneOf(yk)].q} ${T[toneOf(yk)].u}</div>${FULL?`<p class="mute">今年的支持：${name(yo.an)}　挑戰：${name(yo.ap)}　隱藏：${name(yo.oc)}　引導：${name(yo.gd)}</p>`:''}</div>`
+   +(FULL?sealCard(yk)+`<h3>每一年怎麼走</h3><div class="scroll"><table class="stack"><thead><tr><th>年齡</th><th>生日年份</th><th>流年印記</th><th>這年要問自己</th></tr></thead><tbody>${Array.from({length:Math.max(91,age+11)},(_,a)=>{const k=md(cur.k-1+105*a,260)+1;return `<tr class="${a==age?'now':''}"><td>${a} 歲</td><td>${cur.y+a}</td><td><span class="dot c-${S[sealOf(k)].c}"></span>${name(k)}（${k}）</td><td>${T[toneOf(k)].q}</td></tr>`}).join('')}</tbody></table></div>`:CTA('每一年怎麼走、哪幾年是轉折，IG 私訊 Chen「命盤」一起看'))}
+  if(v=='all')out.innerHTML=Object.entries(FIELD).map(([f,ss])=>`<h2>${f}</h2><div class="grid2">${ss.map(s=>sealCard(kinST(s,1))).join('')}</div>`).join('').replace(/磁性的/g,'');
+  if(v=='tone')out.innerHTML=`<p>調性是「怎麼使用天賦的方法」。</p><div class="grid2">${T.slice(1).map((t,i)=>`<div class="card"><h3>${i+1}　${t.n}</h3><p><b>${t.k.join('・')}</b></p><p>問自己：${t.q}</p><div class="use">${t.u}</div></div>`).join('')}</div>`;
+ }
+ if(mt=='lc'){
+  if(v=='main'){const vg=LC.values[c.val];const all16='ABCDEFGHIJKLMNOP'.split('').map(x=>c[x]);const cnt={};for(const k in LC.wx)cnt[k]=all16.filter(n=>LC.wx[k].includes(n)).length;const mx=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0],miss=Object.keys(cnt).filter(k=>!cnt[k]);
+  const wxCard=`<div class="card"><h3>你的五行能量</h3><div class="nums">${Object.keys(cnt).map(k=>`<span style="width:auto;padding:0 12px;border-radius:99px;border-color:${WXC[k]}">${k} ${cnt[k]}</span>`).join('')}</div><p style="margin-top:10px">最強的是<b>${mx}</b>（${LC.wxDesc[mx]}）${miss.length?`，比較缺<b>${miss.join('、')}</b>（${miss.map(k=>LC.wxDesc[k]).join('；')}）`:'，五行都有'}。</p>${FULL?`<p class="mute">相生（生者為父母，滋養促進）：木→火→土→金→水→木。相剋（剋者為朋友，克制制約）：木剋土、土剋水、水剋火、火剋金、金剋木。${miss.length?`缺的五行，可以靠${miss.map(k=>Object.keys(GEN).find(x=>GEN[x]==k)).join('、')}來生出來，也可以多跟這個五行的人相處。`:''}</p>`:''}</div>`;
+  const ice=`<div class="card"><h3>冰山理論</h3><p>別人看到的你，只是冰山上面的 10%：<b>行為模式</b>。水面下的 90% 才是真正的你：中層是<b>期待感受</b>，深層是<b>天賦人格</b>。生命密碼看的，就是水面下這 90%。</p></div>`;
+  const bc=FULL?`<div class="grid2"><div class="card"><h3>限制碼 ${c.B}｜原生家庭課題</h3><p>從家裡帶出來、最常卡住你的地方：${LC.types[c.B].c.join('、')}。</p><div class="use">${LC.types[c.B].trait}：看到負面那一面時，提醒自己這是可以練的功課。</div></div><div class="card"><h3>行動力碼 ${c.C}｜做事的方式</h3><p>你做事靠的是：${LC.types[c.C].soul}。</p><p>擅長：${LC.types[c.C].g.slice(0,4).join('、')}。</p></div></div>`:'';
+  out.innerHTML=typeCard(c.A)+wxCard+bc+ice+(FULL?`<div class="card"><h3>主性格、限制碼、行動力碼</h3><p><b>主性格 ${c.A}</b>：60% 的行為模式。<b>限制碼 ${c.B}</b>：原生家庭課題。<b>行動力碼 ${c.C}</b>：做事的方式。</p></div>`:'')+`
+   <div class="card"><h3>你的價值觀｜${c.val} ${vg[0]}</h3><p class="mute">${vg[1]}</p>${vg[2]?`<p>${vg[2]}</p><div class="use">${vg[3]}</div>`:''}</div>`
+   +(c.water?`<div class="card"><h3>水火沖</h3><p>你的命盤裡同時有水（2、7）和火（3、8）。${FULL?'情緒起伏大、內在矛盾感強，容易「想很多 vs 衝很快」的拉扯。適合有表達空間的工作（表演、業務、創作、外務），學習情緒釋放與內在安定，能把衝突轉成動力。':'這會影響你的情緒和做決定的方式。'}</p></div>`:'')+CTA()}
+  if(v=='codes'){const g=c.codes.filter(x=>LC.guiren.includes(x.code)),w=c.codes.filter(x=>(CODES[x.code]||{}).t=='💰');
+   out.innerHTML=`<p class="mute">聯合碼是三個數字，由左到右、由下往上唸。每個位置代表人生不同的面向。</p>`+(g.length||w.length?`<div class="card"><h3>你的特別密碼</h3>${g.length?`<p>🔆 貴人碼：${g.map(x=>x.code).join('、')}</p>`:''}${w.length?`<p>💰 財富碼：${w.map(x=>x.code).join('、')}</p>`:''}${FULL&&w.length?`<p class="mute">${LC.wealthNote}</p>`:''}</div>`:'')+`<div class="grid2">${c.codes.map(codeCard).join('')}</div>`+CTA('想知道每組聯合碼對你的完整意思？IG 私訊 Chen「命盤」')}
+  if(v=='spiral')out.innerHTML=`<div class="card"><h3>九階螺旋：你有什麼、缺什麼</h3><div class="nums">${[1,2,3,4,5,6,7,8,9].map(n=>`<span class="${c.has.includes(n)?'':'no'}">${n}</span>`).join('')}</div><p style="margin-top:10px">● 有：${c.has.join('、')||'無'}（本來就會的能力）<br>○ 缺：${c.miss.join('、')||'無'}（可以練習的功課）</p></div>`
+   +`<div class="grid2">${c.miss.map(n=>`<div class="card"><h3>缺 ${n}｜${LC.spiral[n].split('：')[0]}</h3><p>${LC.spiral[n]}</p>${FULL||n==c.miss[0]?`<div class="use">這週練習：${LC.practice[n]}</div>`:''}</div>`).join('')}</div>`+CTA();
+  if(v=='year'){const yn=yearNum(cur.m,cur.d,ny),Y=LC.years[yn];
+   out.innerHTML=`<div class="card"><div class="head"><div class="big">${yn}</div><div><div class="mute">${ny} 年生命密碼流年</div><h3>${Y.n}｜${LC.spiral[yn]}</h3></div></div><p>${Y.s}</p>
+   ${Y.k?`<p><b>關鍵詞：</b>${Y.k.join('、')}</p><p><b>建議做法：</b></p><ul>${Y.d.map(x=>`<li>${x}</li>`).join('')}</ul><p><b>提醒：</b></p><ul>${Y.w.map(x=>`<li>${x}</li>`).join('')}</ul><div class="use">${Y.m}</div>`:''}</div>`
+   +(FULL?`<h3>九年循環</h3><div class="scroll"><table class="stack"><thead><tr><th>年份</th><th>流年</th><th>這一年練什麼</th></tr></thead><tbody>${Array.from({length:12},(_,i)=>{const yy=ny-2+i,n=yearNum(cur.m,cur.d,yy);return `<tr class="${yy==ny?'now':''}"><td>${yy}</td><td>${n} ${LC.years[n].n}</td><td>${LC.spiral[n]}</td></tr>`}).join('')}</tbody></table></div>`:CTA('今年怎麼走、明年要準備什麼，IG 私訊 Chen「命盤」完整分析'))}
+  if(v=='types')out.innerHTML=`<div class="grid2">${[1,2,3,4,5,6,7,8,9].map(n=>typeCard(n,'')).join('')}</div>`;
+ }
+ if(mt=='zw')zwRender(v,out,cur,age,ny);
+ if(mt=='pair'){out.innerHTML=`<div class="card"><h3>合盤：輸入另一個人</h3><form id="f2"><input id="nm2" placeholder="對方名字" value="${esc(two?two.nm:'')}" style="flex:1 1 130px"><input id="bd2" type="date" value="${two?two.ds:''}" required style="flex:1 1 160px" aria-label="對方生日"><button>看合盤</button></form></div><div id="pairout"></div>`;
+  $('f2').addEventListener('submit',e=>{e.preventDefault();const [y,m,d]=$('bd2').value.split('-').map(Number);if(!y)return;two={nm:$('nm2').value.trim(),ds:$('bd2').value,y,m,d,k:kinOf(y,m,d),c:chart(y,m,d)};drawPair()});
+  if(two)drawPair()}
+ if(mt=='about')out.innerHTML=`<div class="card"><h3>馬雅曆</h3><ul><li>荷西・阿圭列斯（José Argüelles）整理的 13 月亮曆法；卓爾金曆 20 圖騰 × 13 調性 = 260 天。</li><li>馬雅新年 7/26；7/25 是無時間日，適合靜心冥想；2/29 跟 2/28 同一個印記。</li><li>五個圖騰：${Object.values(ROLE).map(r=>`${r[0]}（${r[1]}）`).join('、')}。</li></ul></div>
+ <div class="card"><h3>生命密碼</h3><ul><li>一套根據出生年月日，洞察天賦、情緒、關係模式的自我認識工具。不是貼標籤，是看見更完整的自己與他人。</li><li>三角形中間那個數字，就是你的主性格，也就是「幾號人」。</li></ul></div>`+CTA();
+}
+function drawPair(){const a=cur,b=two,ck=md(a.k+b.k-1,260)+1,rel=mayaRel(a.k,b.k),n=red(a.c.A,b.c.A),same=a.c.val==b.c.val;
+ const ta=LC.types[a.c.A],tb=LC.types[b.c.A],an=a.nm||'你',bn=b.nm||'對方';
+ const fill=a.c.miss.filter(x=>b.c.has.includes(x)),fill2=b.c.miss.filter(x=>a.c.has.includes(x));
+ $('pairout').innerHTML=`<div class="boards"><div class="board"><h3>${esc(an)}</h3>${glyph(a.k)}<p style="text-align:center"><b>${name(a.k)}</b><br>${a.c.A} 號人｜${ta.n}</p></div><div class="board"><h3>${esc(bn)}</h3>${glyph(b.k)}<p style="text-align:center"><b>${name(b.k)}</b><br>${b.c.A} 號人｜${tb.n}</p></div></div>
+ <div class="card"><h3>馬雅曆合盤</h3><p>兩人的關係印記：<b>${name(ck)}</b>（Kin ${ck}）。這段關係的主題是「${S[sealOf(ck)].p}」：${S[sealOf(ck)].k.join('・')}。</p>${rel.map(r=>`<div class="use"><b>${r[0]}：</b>${r[1]}</div>`).join('')}
+ ${FULL?`<p>${T[toneOf(ck)].n}調性：${T[toneOf(ck)].u}</p>${S[sealOf(ck)].my?`<p>${S[sealOf(ck)].my.replace(/你/g,'你們')}</p>`:''}`:''}</div>
+ <div class="card"><h3>生命密碼合盤</h3><p>${a.c.A} 號人 ＋ ${b.c.A} 號人 → 關係數 <b>${n}</b>｜${LC.spiral[n]}</p>${(()=>{const r=wxRel(ta.e,tb.e);return `<div class="use"><b>五行${r[0]}（${esc(an)} ${ta.e}・${esc(bn)} ${tb.e}）：</b>${r[1]}</div>`})()}
+ <p>${same?`價值觀一樣（${a.c.val} ${LC.values[a.c.val][0]}），在乎的東西很接近。`:`價值觀不同：${an}是 ${a.c.val} ${LC.values[a.c.val][0]}（${LC.values[a.c.val][1]}），${bn}是 ${b.c.val} ${LC.values[b.c.val][0]}（${LC.values[b.c.val][1]}）。`}</p>
+ ${FULL?`<div class="use"><b>${esc(an)}要給${esc(bn)}的：</b>${tb.need.slice(0,3).join('、')}<br><b>${esc(bn)}要給${esc(an)}的：</b>${ta.need.slice(0,3).join('、')}</div>
+ <p><b>互補：</b>${[fill.length?`${esc(bn)}補上${esc(an)}缺的 ${fill.join('、')}`:'',fill2.length?`${esc(an)}補上${esc(bn)}缺的 ${fill2.join('、')}`:''].filter(Boolean).join('；')||'你們缺的數字很像，要一起練'}。</p>
+ <p><b>容易卡住的地方：</b>${an}的「${ta.c[0]}」遇到${bn}的「${tb.c[0]}」，要先說出自己的需求，再聽對方的。</p>`:''}</div>`+CTA('想知道你們怎麼相處最順、這段關係會怎麼走？IG 私訊 Chen「合盤」')}
+function show(nm,ds,h,sx){const [y,m,d]=ds.split('-').map(Number);if(!y)return;h=+h;cur={nm,y,m,d,h,sx,k:kinOf(y,m,d),c:chart(y,m,d)};try{if(h>=0)cur.zw=ziwei(y,m,d,h,sx)}catch(e){cur.zw=null}render();try{localStorage.setItem('mingpan-last',JSON.stringify({nm,ds,h,sx}))}catch(e){}}
+$('f').addEventListener('submit',e=>{e.preventDefault();show($('nm').value.trim(),$('bd').value,$('hr').value,$('sx').value)});
+$('mtabs').addEventListener('click',e=>{if(e.target.dataset.m){mt=e.target.dataset.m;render()}});
+$('stabs').addEventListener('click',e=>{if(e.target.dataset.s){st[mt]=e.target.dataset.s;render()}});
+$('cross').addEventListener('click',e=>{const t=e.target.closest('.t');if(t){mt='maya';st.maya='five';render();const i=['main','an','ap','oc','gd'].indexOf(t.dataset.r);const c=document.querySelectorAll('#out .card')[i];c&&c.scrollIntoView({behavior:'smooth'})}});
+let last=null;try{last=JSON.parse(localStorage.getItem('mingpan-last'))}catch(e){}
+$('hr').innerHTML+=HOURS.map((t,i)=>`<option value="${i}">${t}</option>`).join('');
+if(last){$('nm').value=last.nm;$('bd').value=last.ds;$('hr').value=last.h??-1;$('sx').value=last.sx||'女';show(last.nm,last.ds,last.h??-1,last.sx||'女')}else{$('bd').value='1995-12-30';$('hr').value=6;show('範例生日','1995-12-30',6,'女')}
+}
+</script>
+</body>
+</html>
