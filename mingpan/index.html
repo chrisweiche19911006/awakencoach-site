@@ -127,15 +127,15 @@ function chart(y,m,d){const p2=n=>String(n).padStart(2,'0'),dd=p2(d),mm=p2(m),yy
  const c={};c.D=red(+dd[0],+dd[1]);c.E=red(+mm[0],+mm[1]);c.F=red(+yy[0],+yy[1]);c.G=red(+yy[2],+yy[3]);
  c.B=red(c.D,c.E);c.C=red(c.F,c.G);c.A=red(c.B,c.C);c.I=red(c.D,c.B);c.J=red(c.E,c.B);c.H=red(c.I,c.J);
  c.L=red(c.F,c.C);c.M=red(c.G,c.C);c.K=red(c.L,c.M);c.O=red(c.A,c.C);c.P=red(c.A,c.B);c.N=red(c.O,c.P);
- c.codes=[['事業聯合碼','父親基因：對外、不熟的人看到的你','DEB'],['家庭聯合碼','母親基因：對內、熟悉的人看到的你','FGC'],['主性格聯合碼','人生方向（坐鎮碼）','BCA'],['青年運程','21～40 歲：工作、朋友、工作類型','IJH'],['壯年運程','41～60 歲：事業、發展、下屬、子女','OPN'],['晚年運程','61 歲以後：家庭、財富','LMK']].map(([n,s,k])=>({n,s,code:k.split('').map(x=>c[x]).join('')}));
+ c.codes=[['事業聯合碼','父親基因：對外、不熟的人看到的你','DEB'],['家庭聯合碼','母親基因：對內、熟悉的人看到的你','FGC'],['主性格聯合碼','人生方向（坐鎮碼）','BCA'],['青年運程','21～40 歲：工作、朋友、工作類型（三角形左邊）','LMK'],['壯年運程','41～60 歲：事業、發展、下屬、子女（三角形最上面）','OPN'],['晚年運程','61 歲以後：家庭、財富（三角形右邊）','IJH']].map(([n,s,k])=>({n,s,code:k.split('').map(x=>c[x]).join('')}));
  const all='ABCDEFGHIJKLMNOP'.split('').map(x=>c[x]);c.has=[1,2,3,4,5,6,7,8,9].filter(n=>all.includes(n));c.miss=[1,2,3,4,5,6,7,8,9].filter(n=>!all.includes(n));
  c.water=all.some(n=>n==2||n==7)&&all.some(n=>n==3||n==8);c.raw=[dd,mm,yy.slice(0,2),yy.slice(2)];
  c.val=['147','258','369'].find(g=>g.includes(c.A));return c}
 const yearNum=(m,d,y)=>{let s=ds(String(m)+String(d)+String(y));while(s>9)s=ds(s);return s||9};
 function triSVG(c){const T=(x,y,v,sz,w,f)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${sz||30}" font-weight="${w||900}" fill="${f||'currentColor'}">${v}</text>`;
- let s=`<svg class="tri" viewBox="0 0 400 330" role="img" aria-label="生命密碼三角形" style="max-width:420px;margin:auto">`;
+ let s=`<svg class="tri" viewBox="0 -30 400 360" role="img" aria-label="生命密碼三角形" style="max-width:420px;margin:auto">`;
  s+=`<g stroke="currentColor" stroke-width="2.5" fill="none"><path d="M200 30 L370 280 L30 280 Z"/><line x1="138" y1="121" x2="262" y2="121"/><line x1="90" y1="192" x2="310" y2="192"/><line x1="200" y1="121" x2="200" y2="280"/></g>`;
- s+=T(200,100,c.A,38,900,'var(--gold)');
+ s+=T(200,12,`${c.O} ${c.P} = ${c.N}`,24,700)+T(200,100,c.A,38,900,'var(--gold)');
  s+=T(160,170,c.C)+T(240,170,c.B);
  s+=T(115,250,c.F)+T(165,250,c.G)+T(235,250,c.E)+T(285,250,c.D);
  s+=T(115,312,c.raw[2],20,500)+T(165,312,c.raw[3],20,500)+T(235,312,c.raw[1],20,500)+T(285,312,c.raw[0],20,500);
@@ -248,7 +248,7 @@ const pk=(a,b)=>a<=b?`${a}-${b}`:`${b}-${a}`;
 function pairForm(){return `<div class="card"><h3>合盤：輸入另一個人</h3><form id="f2"><input id="nm2" placeholder="對方名字" value="${esc(two?two.nm:'')}" style="flex:1 1 130px"><input id="bd2" type="date" value="${two?two.ds:''}" required style="flex:1 1 160px" aria-label="對方生日"><select id="hr2" style="flex:1 1 150px" aria-label="對方出生時辰">${$('hr').innerHTML}</select><select id="sx2" style="flex:0 1 90px" aria-label="對方性別"><option>女</option><option>男</option></select><select id="rel2" style="flex:0 1 130px" aria-label="你們的關係">${RELS.map(r=>`<option>${r}</option>`).join('')}</select><button>看合盤</button></form><p class="mute">兩個人都有出生時辰，紫微合盤才看得到；不知道可以不選。</p></div><div id="pairout"></div>`}
 function pairInit(out,v,ny){out.innerHTML=pairForm();if(two){$('hr2').value=two.h;$('sx2').value=two.sx;$('rel2').value=two.rel}
  $('f2').addEventListener('submit',e=>{e.preventDefault();const [y,m,d]=$('bd2').value.split('-').map(Number);if(!y)return;const h=+$('hr2').value,sx=$('sx2').value;
-  two={nm:$('nm2').value.trim(),ds:$('bd2').value,y,m,d,h,sx,rel:$('rel2').value,k:kinOf(y,m,d),c:chart(y,m,d)};try{if(h>=0)two.zw=ziwei(y,m,d,h,sx)}catch(e){}st.pair='pair';render();$('pairout').scrollIntoView({behavior:'smooth'})});
+  two={nm:$('nm2').value.trim(),ds:$('bd2').value,y,m,d,h,sx,rel:$('rel2').value,k:kinOf(y,m,d),c:chart(y,m,d)};try{if(h>=0)two.zw=ziwei(y,m,d,h,sx)}catch(e){}st.pair=FULL?'pkw':'pair';render();$('pairout').scrollIntoView({behavior:'smooth'})});
  if(two){$('pairout').innerHTML=pairBody(FULL?v:'pair',ny)}}
 function wxBlock(a,b,an,bn){const r=wxFrom(LC.types[a.c.A].e,LC.types[b.c.A].e),w=PD2.wx[r.f+r.to];const F=r.sw?bn:an,Tn=r.sw?an:bn;
  let h=`<p>${an}是 <b>${LC.types[a.c.A].e}</b>，${bn}是 <b>${LC.types[b.c.A].e}</b> → <b>${w[0]}</b>${r.t=='剋'?`（${F}剋${Tn}）`:r.t=='生'?`（${F}生${Tn}）`:'（同五行）'}</p><p>${w[1]}。</p>`;
@@ -291,6 +291,7 @@ function zwPair(a,b,an,bn,rel){const ra=brRel(yb(a),yb(b)),br=PD2.branch[ra];let
  if(rel=='感情'){const sp=(p,q,pn,qn)=>{if(!p.zw)return '';const l=starLine(p.zw.pal[2],p.zw);const qs=q.zw?starLine(q.zw.pal[0],q.zw).ms:[];const hit=l.ms.filter(s=>qs.includes(s));return card(`${pn}的夫妻宮：${l.ms.join('、')||'空宮'}`,`<p>${pn}會被這樣的人吸引：${l.ms.map(s=>STAR[s][1]).join('；')||'比較看緣分'}。</p>${q.zw?`<p>${hit.length?`${qn}的命宮正好有<b>${hit.join('、')}</b>，就是${pn}會喜歡的樣子。`:`${qn}的命宮是${qs.join('、')||'空宮'}，跟${pn}想像的不太一樣，要多花時間認識真正的對方，別拿心裡的樣子去比。`}</p>`:''}${use(`${pn}在感情裡要練的`,(l.ms.map(s=>STAR[s][2]).join('；')||'先想清楚自己要什麼樣的關係')+'。')}`)};h+=sp(a,b,an,bn)+sp(b,a,bn,an)}
  h+=one(a,b,an,bn)+one(b,a,bn,an);
  if(!a.zw||!b.zw)h+=`<p class="mute">${!a.zw?an:bn}沒有選時辰，所以只算得出一半；補上時辰會更完整。</p>`;return h}
+const scoreCard=()=>'',pairData=scoreCard,talkBlock=scoreCard,kwBlock=scoreCard,pastBlock=scoreCard;
 function pairBody(v,ny){const a=cur,b=two,an=esc(a.nm||'你'),bn=esc(b.nm||'對方'),rel=b.rel||'感情',ta=LC.types[a.c.A],tb=LC.types[b.c.A],lo=Math.min(a.c.A,b.c.A),pp=PD2.pair[pk(a.c.A,b.c.A)],rs=mayaRel(a.k,b.k),ck=md(a.k+b.k-1,260)+1,n=red(a.c.A,b.c.A),same=a.c.val==b.c.val,w=wxFrom(ta.e,tb.e);
  const fill=a.c.miss.filter(x=>b.c.has.includes(x)),fill2=b.c.miss.filter(x=>a.c.has.includes(x)),both=a.c.miss.filter(x=>b.c.miss.includes(x));
  const top=`<div class="boards"><div class="board"><h3>${an}</h3>${glyph(a.k)}<p style="text-align:center"><b>${name(a.k)}</b><br>${a.c.A} 號人｜${ta.n}｜五行${ta.e}${a.zw?`<br>紫微 ${starLine(a.zw.pal[0],a.zw).ms.join('、')||'空宮'}`:''}</p></div><div class="board"><h3>${bn}</h3>${glyph(b.k)}<p style="text-align:center"><b>${name(b.k)}</b><br>${b.c.A} 號人｜${tb.n}｜五行${tb.e}${b.zw?`<br>紫微 ${starLine(b.zw.pal[0],b.zw).ms.join('、')||'空宮'}`:''}</p></div></div>`;
@@ -299,7 +300,7 @@ function pairBody(v,ny){const a=cur,b=two,an=esc(a.nm||'你'),bn=esc(b.nm||'對�
   if(!FULL)return h+card('馬雅曆＋生肖',`<p>馬雅：<b>${rs.map(r=>r[0]).join('、')}</b>，兩人合起來是${name(ck)}。</p><p>生肖：${an}屬${ANI[yb(a)]}、${bn}屬${ANI[yb(b)]}，<b>${br[0]}</b>，${br[1]}。</p>`)+CTA('你們會卡在哪、怎麼相處、今年關係怎麼走？IG 私訊 Chen「合盤」');
   const yn=rdn(yearNum(a.m,a.d,ny)+yearNum(b.m,b.d,ny));
   return h+card('三套命盤一起看',`<p><b>生命密碼：</b>${a.c.A} 號＋${b.c.A} 號，關係數 ${n}，這段關係是來${PD2.sum[n][0]}。</p><p><b>馬雅曆：</b>${rs.map(r=>r[0]).join('、')}，合起來是${name(ck)}（${S[sealOf(ck)].p}）。</p><p><b>生肖：</b>${an}屬${ANI[yb(a)]}、${bn}屬${ANI[yb(b)]}，${br[0]}，${br[1]}。</p><p><b>${ny} 流年：</b>今年是「${PD2.yc[yn][0]}」，${PD2.yc[yn][1]}。</p>`)
-   +card('現在就可以做的三件事',`<ol><li><b>${an}：</b>${PD2.num[b.c.A][3]}。</li><li><b>${bn}：</b>${PD2.num[a.c.A][3]}。</li><li><b>一起：</b>${pp[3]}。</li></ol>`)}
+   +scoreCard(a,b,an,bn)+card('現在就可以做的三件事',`<ol><li><b>${an}：</b>${PD2.num[b.c.A][3]}。</li><li><b>${bn}：</b>${PD2.num[a.c.A][3]}。</li><li><b>一起：</b>${pp[3]}。</li></ol>`)}
  if(v=='plc')return card(`${a.c.A} 號 × ${b.c.A} 號：${pp[0]}`,`<p><b>合在哪：</b>${pp[1]}。</p><p><b>卡在哪：</b>${pp[2]}。</p>${use('怎麼做',pp[3]+'。')}<p style="margin-top:12px"><b>關係數 ${n}：</b>這段關係是來${PD2.sum[n][0]}，要練的是${PD2.sum[n][1]}。</p>`)
   +`<div class="grid2">${numBlock(a.c.A,an,bn)}${numBlock(b.c.A,bn,an)}</div>`
   +card('五行：誰生誰、誰剋誰，怎麼化',wxBlock(a,b,an,bn))
@@ -315,13 +316,16 @@ function pairBody(v,ny){const a=cur,b=two,an=esc(a.nm||'你'),bn=esc(b.nm||'對�
   +card(`你們合起來：${name(ck)}（Kin ${ck}）`,`<div class="head">${glyph(ck)}<div><h3>${S[sealOf(ck)].p}</h3><p class="mute">${S[sealOf(ck)].k.join('・')}</p></div></div><p>這段關係要一起做的，是「${S[sealOf(ck)].p}」。${S[sealOf(ck)].my?S[sealOf(ck)].my.replace(/你/g,'你們'):''}</p><ul><li><b>支持你們的：</b>${name(o.an)}，關係卡住時多用「${S[sealOf(o.an)].p}」。</li><li><b>你們的挑戰：</b>${name(o.ap)}，要一起練「${S[sealOf(o.ap)].p}」。</li><li><b>藏起來的力量：</b>${name(o.oc)}，走深了會打開「${S[sealOf(o.oc)].p}」。</li><li><b>下一步的方向：</b>${name(o.gd)}，做決定時往「${S[sealOf(o.gd)].p}」走。</li></ul>${use('怎麼走',T[toneOf(ck)].u)}`)
   +card('人生大主題（波符）',`<p>${an}是<b>${S[sealOf(s0(a.k))].n}波符</b>，人生在學「${S[sealOf(s0(a.k))].p}」；${bn}是<b>${S[sealOf(s0(b.k))].n}波符</b>，人生在學「${S[sealOf(s0(b.k))].p}」。${s0(a.k)==s0(b.k)?'你們同一個波符，走在同一條路上，緣分很深。':'主題不同，不要用自己的功課去要求對方。'}</p>`)
   +card('天賦領域',`<p>${an}在「${fieldOf(sealOf(a.k))}」，${bn}在「${fieldOf(sealOf(b.k))}」。${fieldOf(sealOf(a.k))==fieldOf(sealOf(b.k))?'同一個領域，可以一起做同一件事。':'不同領域，合作時一人管一塊，剛好組成一個完整的團隊。'}</p>`)}
+ if(v=='pkw')return kwBlock(a,b,an,bn,ny);
+ if(v=='pdata')return pairData(a,b,an,bn);
+ if(v=='ptalk')return talkBlock(a,b,an,bn,rel,ny);
  if(v=='pzw')return zwPair(a,b,an,bn,rel);
- if(v=='pyear')return `<p class="mute">流年是用兩個人各自的生日，去看每一年關係怎麼走。</p>`+[ny,ny+1,ny+2].map((Y,i)=>yearBlock(Y,a,b,an,bn,rel,i==(new Date().getMonth()==11?1:0)||i==0)).join('')+monthTable(a,b,an,bn);
+ if(v=='pyear')return `<p class="mute">流年是用兩個人各自的生日，去看每一年關係怎麼走。</p>`+[ny,ny+1,ny+2].map((Y,i)=>yearBlock(Y,a,b,an,bn,rel,i==(new Date().getMonth()==11?1:0)||i==0)).join('')+monthTable(a,b,an,bn)+pastBlock(a,b,an,bn,ny);
  return ''}
 
-let cur=null,two=null,mt='maya',st={maya:'five',lc:'main',zw:'chart',pair:'pair',about:'about'};
+let cur=null,two=null,mt='maya',st={maya:'five',lc:'main',zw:'chart',pair:FULL?'pkw':'pair',about:'about'};
 const MT=[['maya','馬雅曆'],['lc','生命密碼'],['zw','紫微'],['pair','合盤'],['about','關於']];
-const STABS={maya:[['five','五個圖騰'],['wave','波符'],['year','流年']].concat(FULL?[['all','二十圖騰'],['tone','十三調性']]:[]),lc:[['main','幾號人'],['codes','聯合碼'],['spiral','有／缺數'],['year','流年']].concat(FULL?[['types','九種人']]:[]),zw:FULL?[['chart','命盤'],['pal','十二宮'],['fly','四化飛星'],['dec','大限'],['year','流年']]:[['chart','命盤']],pair:FULL?[['pair','總覽'],['plc','生命密碼'],['pmaya','馬雅曆'],['pzw','紫微'],['pyear','流年']]:[],about:[]};
+const STABS={maya:[['five','五個圖騰'],['wave','波符'],['year','流年']].concat(FULL?[['all','二十圖騰'],['tone','十三調性']]:[]),lc:[['main','幾號人'],['codes','聯合碼'],['spiral','有／缺數'],['year','流年']].concat(FULL?[['types','九種人']]:[]),zw:FULL?[['chart','命盤'],['pal','十二宮'],['fly','四化飛星'],['dec','大限'],['year','流年']]:[['chart','命盤']],pair:FULL?[['pkw','關鍵字'],['pair','總覽'],['pdata','數據對照'],['plc','生命密碼'],['pmaya','馬雅曆'],['pzw','紫微'],['pyear','流年'],['ptalk','講稿']]:[],about:[]};
 function render(){if(!cur)return;const o=oracle(cur.k),c=cur.c;
  $('cross').innerHTML=`<div></div>${tile(o.gd,'gd')}<div></div>${tile(o.ap,'ap')}${tile(o.main,'main')}${tile(o.an,'an')}<div></div>${tile(o.oc,'oc')}<div></div>`;
  $('tri').innerHTML=triSVG(c);if(FULL){$('cb').hidden=false;$('codesb').innerHTML=`<table><tbody>${c.codes.map(x=>`<tr><td>${x.n}</td><td class="code" style="font-size:20px">${x.code}${(CODES[x.code]||{}).t||''}</td></tr>`).join('')}</tbody></table><p class="mute">主性格 ${c.A}・限制碼 ${c.B}・行動力碼 ${c.C}<br>有：${c.has.join('、')}　缺：${c.miss.join('、')||'無'}${c.water?'<br>水火沖':''}</p>`}
