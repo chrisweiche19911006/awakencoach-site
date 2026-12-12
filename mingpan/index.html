@@ -98,7 +98,7 @@ const D={"maya":{"COL":{"red":"紅","white":"白","blue":"藍","yellow":"黃"},"
 const {COL,DIR,FIELD,S,T,ROLE}=D.maya,LC=D.lc,CODES=D.codes;
 const IG='https://www.instagram.com/chrisweiche1006/';
 const lockCard=(l)=>FULL?'':`<div class="card"><h3>完整版還有這些</h3><ul style="list-style:none;padding:0">${l.map(x=>`<li style="padding:8px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px"><span>${x}</span><span class="mute" style="white-space:nowrap">未開放</span></li>`).join('')}</ul></div>`;
-const CTA=(t)=>FULL?'':`<a class="cta" href="${IG}" target="_blank" rel="noopener">${t||'想知道完整的意思、適合的天賦和方向？IG 私訊 Chen「命盤」，幫你完整解盤'}</a>`;
+const CTA=(t)=>FULL?'':`<a class="cta" href="${IG}" target="_blank" rel="noopener">想知道感情卡在哪、下一步怎麼走？IG 私訊 Chen「塔羅」，用塔羅幫你看清</a>`;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const md=(a,n)=>((a%n)+n)%n;
@@ -216,7 +216,7 @@ function zwRender(v,out,cur,age,ny){if(cur.h==null||cur.h<0){out.innerHTML=`<div
  const Z=cur.zw,mingP=Z.pal[0],ml=starLine(mingP,Z);const fy=ny,fs=md12(fy-4)%10,fb=md12(fy-4),fp=Z.palOfB(fb);
  if(v=='chart'){out.innerHTML=zwGrid(Z,age,fb)+`<div class="card"><h3>你的命宮：${ml.ms.join('、')||'空宮'}</h3><p>${ml.txt}</p></div>`
   +`<div class="card"><h3>生年四化：天生帶著的四股力量</h3>${Object.entries(Z.yearHua).map(([s,h])=>{const p=Z.palOfB(Z.S[s]);return `<p><b>化${h}・${s}</b> 在<b>${p.name}</b>：${FULL?flyTxt(h,'你這輩子',PW[p.name]):HUA_D[h].split('、')[0]+'在'+PW[p.name]}</p>`}).join('')}</div>`
-  +`<div class="card"><h3>${fy} 年流年</h3><p>今年流年命宮走到<b>${ZHI[fb]}</b>，是你本命的<b>${fp.name}</b>，今年的重心在「${PW[fp.name]}」。</p></div>`+CTA('紫微十二宮、四化怎麼飛、今年要注意什麼，IG 私訊 Chen「紫微」完整解盤')}
+  +`<div class="card"><h3>${fy} 年流年</h3><p>今年流年命宮走到<b>${ZHI[fb]}</b>，是你本命的<b>${fp.name}</b>，今年的重心在「${PW[fp.name]}」。</p></div>`+CTA('想知道感情卡在哪、下一步怎麼走？IG 私訊 Chen「塔羅」，用塔羅幫你看清')}
  if(v=='pal')out.innerHTML=`<p class="mute">每一宮的主星，說的是你人生那一塊的樣子；紅字是生年四化。</p>`+Z.pal.map(p=>{const l=starLine(p,Z);return `<div class="card"><div class="mute">${GAN[p.stem]}${ZHI[p.b]}｜${PD[p.name]}</div><h3>${p.name}${p.b==Z.shen?'（身宮）':''}：${p.major.map(s=>s+huaTag(s,Z)).join('、')||'空宮'}</h3><p>${l.txt}</p>${p.minor.length?`<p class="mute">輔星：${p.minor.map(s=>`${s}（${MINOR_D[s]}）${Z.yearHua[s]?'化'+Z.yearHua[s]:''}`).join('、')}</p>`:''}${Object.keys(Z.yearHua).filter(s=>Z.S[s]==p.b).map(s=>`<div class="use">生年化${Z.yearHua[s]}在這一宮：${PW[p.name]}是你天生的「${HUA_D[Z.yearHua[s]]}」。</div>`).join('')}</div>`}).join('');
  if(v=='fly')out.innerHTML=`<div class="card"><h3>飛星怎麼看</h3><p>每一宮都有自己的天干（宮干），宮干會讓四顆星化祿、化權、化科、化忌，「飛」到別的宮。A 宮飛化忌到 B 宮，意思是 A 這件事最在意、最放不下的是 B。飛回自己這一宮叫「自化」：來得快、去得快，自己消化掉。</p><p class="mute">祿＝${HUA_D.祿}｜權＝${HUA_D.權}｜科＝${HUA_D.科}｜忌＝${HUA_D.忌}</p></div>`
   +Z.pal.map(p=>`<details class="card" ${p.i==0?'open':''}><summary>${p.name}（${GAN[p.stem]}干）飛出去</summary><ul>${Z.fly(p).map(f=>`<li><b>${f.star}化${f.hua} → ${f.self?'自化':f.to.name}</b>：${f.self?`${PW[p.name]}的${HUA_D[f.hua].split('、')[0]}會自己消化掉，來得快、去得快`:flyTxt(f.hua,PW[p.name],PW[f.to.name])}</li>`).join('')}</ul></details>`).join('');
@@ -305,7 +305,7 @@ function pairBody(v,ny){const a=cur,b=two,an=esc(a.nm||'你'),bn=esc(b.nm||'對�
    +card('生肖＋馬雅',`<p>${an}屬${ANI[yb(a)]}、${bn}屬${ANI[yb(b)]}，<b>${br[0]}</b>，${br[1]}。</p><p>馬雅關係：<b>${rs.map(r=>r[0]).join('、')}</b>。</p>`)
    +card(`${y0} 年，你們的主題是「${th}」`,`<p>這一年要注意什麼、哪幾個月感情容易變好、哪幾個月最容易吵架，要兩個人的流年一起看。</p>`)
    +lockCard(['他心裡真正要的是什麼，為什麼不說出口','怎麼跟他說話，他才聽得進去','吵架的時候，誰該先開口、怎麼開口','五個面向分數：溝通、感情、金錢、工作、家庭','接下來 12 個月，每個月怎麼走'])
-   +CTA('看到這裡，有沒有哪一句很像你們？IG 私訊 Chen「合盤」，幫你把後面的看完')}
+   +CTA('想知道你們卡在哪、下一步怎麼走？IG 私訊 Chen「塔羅」，用塔羅幫你們看清')}
   const yn=rdn(yearNum(a.m,a.d,ny)+yearNum(b.m,b.d,ny));
   return h+card('三套命盤一起看',`<p><b>生命密碼：</b>${a.c.A} 號＋${b.c.A} 號，關係數 ${n}，這段關係是來${PD2.sum[n][0]}。</p><p><b>馬雅曆：</b>${rs.map(r=>r[0]).join('、')}，合起來是${name(ck)}（${S[sealOf(ck)].p}）。</p><p><b>生肖：</b>${an}屬${ANI[yb(a)]}、${bn}屬${ANI[yb(b)]}，${br[0]}，${br[1]}。</p><p><b>${ny} 流年：</b>今年是「${PD2.yc[yn][0]}」，${PD2.yc[yn][1]}。</p>`)
    +scoreCard(a,b,an,bn)+card('現在就可以做的三件事',`<ol><li><b>${an}：</b>${PD2.num[b.c.A][3]}。</li><li><b>${bn}：</b>${PD2.num[a.c.A][3]}。</li><li><b>一起：</b>${pp[3]}。</li></ol>`)}
@@ -348,7 +348,7 @@ function render(){if(!cur)return;const o=oracle(cur.k),c=cur.c;
   ${FULL?`<div class="scroll"><table class="stack"><thead><tr><th>調性</th><th>圖騰</th><th>這一步在做什麼</th></tr></thead><tbody>${Array.from({length:13},(_,i)=>{const k=md(s0-1+i,260)+1;return `<tr class="${k==cur.k?'now':''}"><td>${i+1} ${T[i+1].n}</td><td><span class="dot c-${S[sealOf(k)].c}"></span>${S[sealOf(k)].n}（Kin ${k}）</td><td>${T[i+1].q}</td></tr>`}).join('')}</tbody></table></div>`:''}</div>`+CTA()}
   if(v=='year'){const yk=md(cur.k-1+105*age,260)+1,yo=oracle(yk);
    out.innerHTML=`<div class="card"><h3>今年馬雅流年（${age} 歲，${cur.y+age}/${cur.m}/${cur.d} 起）</h3><p>今年是 <b>${name(yk)}</b>（Kin ${yk}）。每過一次生日換一個流年，52 歲會回到出生的印記。</p><div class="use"><b>今年重點：</b>${T[toneOf(yk)].q} ${T[toneOf(yk)].u}</div>${FULL?`<p class="mute">今年的支持：${name(yo.an)}　挑戰：${name(yo.ap)}　隱藏：${name(yo.oc)}　引導：${name(yo.gd)}</p>`:''}</div>`
-   +(FULL?sealCard(yk)+`<h3>每一年怎麼走</h3><div class="scroll"><table class="stack"><thead><tr><th>年齡</th><th>生日年份</th><th>流年印記</th><th>這年要問自己</th></tr></thead><tbody>${Array.from({length:Math.max(91,age+11)},(_,a)=>{const k=md(cur.k-1+105*a,260)+1;return `<tr class="${a==age?'now':''}"><td>${a} 歲</td><td>${cur.y+a}</td><td><span class="dot c-${S[sealOf(k)].c}"></span>${name(k)}（${k}）</td><td>${T[toneOf(k)].q}</td></tr>`}).join('')}</tbody></table></div>`:CTA('每一年怎麼走、哪幾年是轉折，IG 私訊 Chen「命盤」一起看'))}
+   +(FULL?sealCard(yk)+`<h3>每一年怎麼走</h3><div class="scroll"><table class="stack"><thead><tr><th>年齡</th><th>生日年份</th><th>流年印記</th><th>這年要問自己</th></tr></thead><tbody>${Array.from({length:Math.max(91,age+11)},(_,a)=>{const k=md(cur.k-1+105*a,260)+1;return `<tr class="${a==age?'now':''}"><td>${a} 歲</td><td>${cur.y+a}</td><td><span class="dot c-${S[sealOf(k)].c}"></span>${name(k)}（${k}）</td><td>${T[toneOf(k)].q}</td></tr>`}).join('')}</tbody></table></div>`:CTA('想知道感情卡在哪、下一步怎麼走？IG 私訊 Chen「塔羅」，用塔羅幫你看清'))}
   if(v=='all')out.innerHTML=Object.entries(FIELD).map(([f,ss])=>`<h2>${f}</h2><div class="grid2">${ss.map(s=>sealCard(kinST(s,1))).join('')}</div>`).join('').replace(/磁性的/g,'');
   if(v=='tone')out.innerHTML=`<p>調性是「怎麼使用天賦的方法」。</p><div class="grid2">${T.slice(1).map((t,i)=>`<div class="card"><h3>${i+1}　${t.n}</h3><p><b>${t.k.join('・')}</b></p><p>問自己：${t.q}</p><div class="use">${t.u}</div></div>`).join('')}</div>`;
  }
@@ -359,15 +359,15 @@ function render(){if(!cur)return;const o=oracle(cur.k),c=cur.c;
   const bc=FULL?`<div class="grid2"><div class="card"><h3>限制碼 ${c.B}｜原生家庭課題</h3><p>從家裡帶出來、最常卡住你的地方：${LC.types[c.B].c.join('、')}。</p><div class="use">${LC.types[c.B].trait}：看到負面那一面時，提醒自己這是可以練的功課。</div></div><div class="card"><h3>行動力碼 ${c.C}｜做事的方式</h3><p>你做事靠的是：${LC.types[c.C].soul}。</p><p>擅長：${LC.types[c.C].g.slice(0,4).join('、')}。</p></div></div>`:'';
   out.innerHTML=typeCard(c.A)+wxCard+bc+ice+(FULL?`<div class="card"><h3>主性格、限制碼、行動力碼</h3><p><b>主性格 ${c.A}</b>：60% 的行為模式。<b>限制碼 ${c.B}</b>：原生家庭課題。<b>行動力碼 ${c.C}</b>：做事的方式。</p></div>`:'')+`
    <div class="card"><h3>你的價值觀｜${c.val} ${vg[0]}</h3><p class="mute">${vg[1]}</p>${vg[2]?`<p>${vg[2]}</p><div class="use">${vg[3]}</div>`:''}</div>`
-   +(c.water?`<div class="card"><h3>水火沖</h3><p>你的命盤裡同時有水（2、7）和火（3、8）。${FULL?'情緒起伏大、內在矛盾感強，容易「想很多 vs 衝很快」的拉扯。適合有表達空間的工作（表演、業務、創作、外務），學習情緒釋放與內在安定，能把衝突轉成動力。':'這會影響你的情緒和做決定的方式。'}</p></div>`:'')+lockCard(['你在感情裡最常卡住的地方','你心裡真正要的是什麼','從原生家庭帶出來的課題','你做事的方式，跟誰最合'])+CTA('有沒有哪一句很像你？IG 私訊 Chen「命盤」，幫你把後面的看完')}
+   +(c.water?`<div class="card"><h3>水火沖</h3><p>你的命盤裡同時有水（2、7）和火（3、8）。${FULL?'情緒起伏大、內在矛盾感強，容易「想很多 vs 衝很快」的拉扯。適合有表達空間的工作（表演、業務、創作、外務），學習情緒釋放與內在安定，能把衝突轉成動力。':'這會影響你的情緒和做決定的方式。'}</p></div>`:'')+lockCard(['你在感情裡最常卡住的地方','你心裡真正要的是什麼','從原生家庭帶出來的課題','你做事的方式，跟誰最合'])+CTA('想知道感情卡在哪、下一步怎麼走？IG 私訊 Chen「塔羅」，用塔羅幫你看清')}
   if(v=='codes'){const g=c.codes.filter(x=>LC.guiren.includes(x.code)),w=c.codes.filter(x=>(CODES[x.code]||{}).t=='💰');
-   out.innerHTML=`<p class="mute">聯合碼是三個數字，由左到右、由下往上唸。每個位置代表人生不同的面向。</p>`+(g.length||w.length?`<div class="card"><h3>你的特別密碼</h3>${g.length?`<p>🔆 貴人碼：${g.map(x=>x.code).join('、')}</p>`:''}${w.length?`<p>💰 金錢習慣碼：${w.map(x=>x.code).join('、')}</p>`:''}${FULL&&w.length?`<p class="mute">${LC.wealthNote}</p>`:''}</div>`:'')+`<div class="grid2">${c.codes.map(codeCard).join('')}</div>`+lockCard(['你現在走的運程，錢和感情會怎麼走','在外面的你和在家的你，為什麼差那麼多','你的金錢習慣碼怎麼用，哪一組最會漏財'])+CTA('想知道每組聯合碼對你的完整意思？IG 私訊 Chen「命盤」')}
+   out.innerHTML=`<p class="mute">聯合碼是三個數字，由左到右、由下往上唸。每個位置代表人生不同的面向。</p>`+(g.length||w.length?`<div class="card"><h3>你的特別密碼</h3>${g.length?`<p>🔆 貴人碼：${g.map(x=>x.code).join('、')}</p>`:''}${w.length?`<p>💰 金錢習慣碼：${w.map(x=>x.code).join('、')}</p>`:''}${FULL&&w.length?`<p class="mute">${LC.wealthNote}</p>`:''}</div>`:'')+`<div class="grid2">${c.codes.map(codeCard).join('')}</div>`+lockCard(['你現在走的運程，錢和感情會怎麼走','在外面的你和在家的你，為什麼差那麼多','你的金錢習慣碼怎麼用，哪一組最會漏財'])+CTA('想知道感情卡在哪、下一步怎麼走？IG 私訊 Chen「塔羅」，用塔羅幫你看清')}
   if(v=='spiral')out.innerHTML=`<div class="card"><h3>九階螺旋：你有什麼、缺什麼</h3><div class="nums">${[1,2,3,4,5,6,7,8,9].map(n=>`<span class="${c.has.includes(n)?'':'no'}">${n}</span>`).join('')}</div><p style="margin-top:10px">● 有：${c.has.join('、')||'無'}（本來就會的能力）<br>○ 缺：${c.miss.join('、')||'無'}（可以練習的功課）</p></div>`
    +`<div class="grid2">${c.miss.map(n=>`<div class="card"><h3>缺 ${n}｜${LC.spiral[n].split('：')[0]}</h3><p>${LC.spiral[n]}</p>${FULL||n==c.miss[0]?`<div class="use">這週練習：${LC.practice[n]}</div>`:''}</div>`).join('')}</div>`+CTA();
   if(v=='year'){const yn=yearNum(cur.m,cur.d,ny),Y=LC.years[yn];
    out.innerHTML=`<div class="card"><div class="head"><div class="big">${yn}</div><div><div class="mute">${ny} 年生命密碼流年</div><h3>${Y.n}｜${LC.spiral[yn]}</h3></div></div><p>${Y.s}</p>
    ${Y.k?`<p><b>關鍵詞：</b>${Y.k.join('、')}</p><p><b>建議做法：</b></p><ul>${Y.d.map(x=>`<li>${x}</li>`).join('')}</ul><p><b>提醒：</b></p><ul>${Y.w.map(x=>`<li>${x}</li>`).join('')}</ul><div class="use">${Y.m}</div>`:''}</div>`
-   +(FULL?`<h3>九年循環</h3><div class="scroll"><table class="stack"><thead><tr><th>年份</th><th>流年</th><th>這一年練什麼</th></tr></thead><tbody>${Array.from({length:12},(_,i)=>{const yy=ny-2+i,n=yearNum(cur.m,cur.d,yy);return `<tr class="${yy==ny?'now':''}"><td>${yy}</td><td>${n} ${LC.years[n].n}</td><td>${LC.spiral[n]}</td></tr>`}).join('')}</tbody></table></div>`:CTA('今年怎麼走、明年要準備什麼，IG 私訊 Chen「命盤」完整分析'))}
+   +(FULL?`<h3>九年循環</h3><div class="scroll"><table class="stack"><thead><tr><th>年份</th><th>流年</th><th>這一年練什麼</th></tr></thead><tbody>${Array.from({length:12},(_,i)=>{const yy=ny-2+i,n=yearNum(cur.m,cur.d,yy);return `<tr class="${yy==ny?'now':''}"><td>${yy}</td><td>${n} ${LC.years[n].n}</td><td>${LC.spiral[n]}</td></tr>`}).join('')}</tbody></table></div>`:CTA('想知道感情卡在哪、下一步怎麼走？IG 私訊 Chen「塔羅」，用塔羅幫你看清'))}
   if(v=='types')out.innerHTML=`<div class="grid2">${[1,2,3,4,5,6,7,8,9].map(n=>typeCard(n,'')).join('')}</div>`;
  }
  if(mt=='zw')zwRender(v,out,cur,age,ny);
@@ -408,7 +408,7 @@ if(last){$('nm').value=last.nm;$('bd').value=last.ds;$('hr').value=last.h??-1;$(
   function fill(){if(!out.children.length)return;var o=out.querySelector('.web-cta');if(o){if(!o.dataset.fb||!out.querySelector('a.cta:not(.web-cta a)'))return;o.remove();}
     var c=out.querySelectorAll('a.cta'),a=c[c.length-1],w=document.createElement('div');w.className='web-cta';
     if(a){a.parentNode.insertBefore(w,a);w.appendChild(a);w.insertAdjacentHTML('beforeend',ln);}
-    else{w.dataset.fb=1;w.innerHTML='<a class="cta" href="'+IG+'" target="_blank" rel="noopener">IG 私訊 Chen「命盤」</a>'+ln;out.appendChild(w);}}
+    else{w.dataset.fb=1;w.innerHTML='<a class="cta" href="'+IG+'" target="_blank" rel="noopener">想知道感情卡在哪、下一步怎麼走？IG 私訊 Chen「塔羅」</a>'+ln;out.appendChild(w);}}
   fill();new MutationObserver(fill).observe(out,{childList:true,subtree:true});
 })();
 </script>
