@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>點一張，翻一張｜覺醒教練 Chen</title>
+<meta name="description" content="蓋著的牌，點一張翻一張，看看我是怎麼走到現在的。">
+<link rel="preload" as="image" href="back.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#131c3b;color:#f3eee4;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.6}
+.fab{display:none}
+main{max-width:460px;margin:0 auto;padding:16px 16px 48px;text-align:center}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#1b2750;border-radius:999px;padding:5px}
+.tabs button{border:0;border-radius:999px;background:none;color:#c9c6d6;font:700 17px/1 inherit;font-family:inherit;padding:14px 4px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:#e3c27c;color:#1b2240;font-weight:900}
+h1{font-size:clamp(18px,5.4vw,22px);line-height:1.45;margin:18px 0 12px;font-weight:900}
+#n{margin:0 0 14px;font-size:15px;color:#c9c6d6}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.c{display:block;width:100%;aspect-ratio:3/4;padding:0;border:0;background:none;color:inherit;font-family:inherit;perspective:900px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.c:focus-visible{outline:3px solid #e3c27c;outline-offset:3px;border-radius:14px}
+.i{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.3,.7,.3,1)}
+.on .i{transform:rotateY(180deg)}
+.b,.f{position:absolute;inset:0;border-radius:14px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.b{background:#1b2750 url(back.jpg) center/cover}
+.f{transform:rotateY(180deg);background:linear-gradient(160deg,#24336a,#1b2750);border:1.5px solid #e3c27c;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:12px 4px}
+.k{font-size:15px;color:#c9c6d6;line-height:1.5}
+.big{font-weight:900;color:#e3c27c;line-height:1.2;font-size:clamp(34px,11.5vw,50px);margin:4px 0}
+.big.s{font-size:clamp(26px,8.4vw,36px)}
+.t{font-weight:700;font-size:clamp(14px,4.2vw,19px);line-height:1.6}
+.t span,.k span{display:block}
+.f.p{justify-content:flex-end;padding:0 0 12px;background-size:cover;background-position:center}
+.f.p:before{content:"";position:absolute;inset:38% 0 0;background:linear-gradient(rgba(19,28,59,0),rgba(19,28,59,.95) 65%)}
+.f.p>*{position:relative}.f.p .k{color:#e3c27c;font-weight:900;font-size:20px;line-height:1.3}
+small{display:block;font-size:14px;color:#c9c6d6;margin:16px 0 0}
+.box{background:#1b2750;border:1.5px solid #3a4a86;border-radius:16px;padding:16px 16px 14px;margin:0 0 18px;text-align:left}
+#r{margin:20px 0 0}
+.box h2{font-size:18px;line-height:1.4;margin:0 0 8px;color:#e3c27c;font-weight:900}
+dl{margin:0}dl div{display:flex;justify-content:space-between;align-items:baseline;padding:7px 0;border-bottom:1px solid #31406f}
+dt{font-weight:700;font-size:17px}dd{margin:0;font-weight:900;font-size:22px}
+.box i{font-style:normal;font-weight:400;font-size:14px;color:#c9c6d6;margin-left:8px}
+dd i{display:inline-block;min-width:38px;text-align:right}
+.bar{height:12px;border-radius:99px;background:#0f1733;margin-top:14px;overflow:hidden}.bar b{display:block;height:100%;width:29.9%;background:#e3c27c;border-radius:99px}
+.goal{display:flex;justify-content:space-between;margin:6px 0 0;font-size:14px;color:#c9c6d6}
+#l{list-style:none;margin:0;padding:0}
+#l li{display:grid;grid-template-columns:50px 1fr auto;gap:0 6px;padding:9px 0;border-bottom:1px solid #31406f;font-size:16px;line-height:1.5}
+#l em{font-style:normal;color:#c9c6d6}#l b{font-weight:900}
+#l q{quotes:none;grid-column:2/4;font-size:14px;color:#c9c6d6}
+#all{display:block;width:100%;margin-top:12px;padding:13px;border-radius:999px;border:1.5px solid #e3c27c;background:none;color:#e3c27c;font:700 16px/1.2 inherit;font-family:inherit;cursor:pointer}
+.mo{font-weight:900;color:#e3c27c;font-size:clamp(19px,5.6vw,24px);line-height:1.4;margin:2px 0}
+.next{display:grid;gap:12px;margin-top:16px}
+.next a{display:block;text-decoration:none;font-weight:700;font-size:17px;padding:14px;border-radius:999px;color:#f3eee4;border:1.5px solid #8f8cab}
+.next a:first-child{background:#06c755;border-color:#06c755;color:#fff;font-weight:900;font-size:19px;padding:18px 12px;box-shadow:0 8px 22px rgba(6,199,85,.35)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){.i{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <div class="tabs"><button type="button" data-t="tarot">塔羅斜槓</button><button type="button" data-t="talent">找到天賦</button></div>
+  <h1 id="h"></h1><section id="m" class="box">
+    <h2>每月成績單</h2>
+    <dl><div><dt>10 月<i>27 號才開始</i></dt><dd>3,893<i>7 筆</i></dd></div>
+    <div><dt>11 月</dt><dd>34,522<i>39 筆</i></dd></div>
+    <div><dt>12 月<i>到 12/12</i></dt><dd>14,972<i>11 筆</i></dd></div></dl>
+    <div class="bar" role="img" aria-label="12 月目標 50,000 元，到 12/12 是 14,972 元"><b></b></div>
+    <p class="goal"><span>現在 14,972</span><span>12 月目標 50,000</span></p>
+  </section>
+  <p id="n" aria-live="polite"></p>
+  <div class="grid" id="g"></div>
+  <section id="r" class="box">
+    <h2>每一筆怎麼來的</h2>
+    <ul id="l"></ul>
+    <button type="button" id="all">看全部 57 筆</button>
+  </section>
+  <small id="s"></small>
+  <div class="next"><a id="a1"></a><a id="a2"></a></div>
+</main>
+<script>
+(function(){
+  // 每張：{k:上面小字, b:大字, s:大字縮小, t:[下面幾行], p:照片}
+  var D={
+    tarot:{h:'我用塔羅走了多遠',s:'這是我自己的成績 每個人不一樣',a:[['我想報名','塔羅報名'],['先通個電話','塔羅通話']],c:[
+      {k:'從第一筆到現在',b:'47 天',t:['10/27 到 12/12']},
+      {k:'這段時間接了',b:'57 筆',t:['含一筆教學']},
+      {p:'teach',t:['看牌 就是這樣','一張一張帶']},
+      {k:'總收入',b:'53,387',s:1,t:['元（含教學）']},
+      {k:'客人解牌後說',t:['讓我更清楚知道','要怎麼與對方相處']},
+      {k:'每 10 個客人',b:'3 個',t:['會再回來找我']},
+      {k:'客人抽牌後說',t:['至少覺得現在','一路上有人指引']},
+      {k:'三堂課會學到',t:['看牌','接客人','Threads 發文']}]},
+    talent:{h:'從歸零到現在 我怎麼走過來的',s:'每個人走的路不一樣<br>這不是課程保證的結果',a:[['我想報名','天賦報名'],['先聊聊我的狀況','天賦聊聊']],c:[
+      {p:'ramen',k:'30 歲',t:['我開了一家拉麵店','以為人生已經穩了']},
+      {b:'34 歲',s:1,t:['因為一段感情','全部歸零','還睡過公園']},
+      {k:'後來',t:['我看懂自己的天賦','才重新站起來']},
+      {k:'家庭主婦',m:'每月多 4 萬',t:['開始學習','＋ 資產重新配置']},
+      {k:'很會寫文章的人',m:'每月多 8,000',t:['清掉卡債','＋ 重新配置']},
+      {p:'class',t:['現在有一群人','一起上課']},
+      {k:'療癒工作者',t:['以前有多少花多少','現在開始存錢']},
+      {k:'療癒工作者',m:'每月多 3 萬多',t:['用天賦做事','＋ 配置留下來']}]}};
+  var $=function(i){return document.getElementById(i)},seen={tarot:{},talent:{}},cur;
+  var UA=navigator.userAgent,MOB=/Android|iPhone|iPad|iPod/i.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1);
+  function L(a){return a.map(function(x){return '<span>'+x+'</span>'}).join('')}
+  function count(){var n=Object.keys(seen[cur]).length,m=D[cur].c.length;
+    $('n').textContent=n===0?'點一張 翻一張':n<m?'翻開 '+n+' 張 還有 '+(m-n)+' 張':'全部翻開了';}
+  function face(c){return '<span class="f'+(c.p?' p" style="background-image:url('+c.p+'.jpg)':'')+'">'+(c.k?'<span class="k">'+c.k+'</span>':'')+
+    (c.b?'<span class="big'+(c.s?' s':'')+'">'+c.b+'</span>':'')+(c.m?'<span class="mo">'+c.m+'</span>':'')+'<span class="t">'+L(c.t)+'</span></span>'}
+  function open(t,push){cur=D[t]?t:'tarot';var d=D[cur];
+    document.querySelectorAll('.tabs button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.t===cur)});
+    $('h').textContent=d.h;$('s').innerHTML=d.s;$('m').hidden=$('r').hidden=cur!=='tarot';
+    $('g').innerHTML=d.c.map(function(c,i){var o=seen[cur][i];return '<button type="button" class="c'+(o?' on':'')+'" data-i="'+i+'" aria-label="'+(o?label(c):'第 '+(i+1)+' 張 蓋著的牌')+'"><span class="i"><span class="b"></span>'+face(c)+'</span></button>'}).join('');
+    ['a1','a2'].forEach(function(id,i){var a=$(id),x=d.a[i];a.textContent=x[0];a.dataset.ac='wall-'+cur+'-'+(i?'talk':'join');a.target='_blank';a.rel='noopener';
+      a.href=MOB?'https://line.me/R/oaMessage/%40954eyitk/?'+encodeURIComponent(x[1]):'https://lin.ee/7TJ603O';});
+    count();
+    if(push){var u=new URL(location);u.searchParams.set('t',cur);history.replaceState(null,'',u)}}
+  function label(c){return [c.k,c.b,c.m].concat(c.t).filter(Boolean).join(' ')}
+  $('g').onclick=function(e){var b=e.target.closest('.c');if(!b)return;var i=b.dataset.i;if(seen[cur][i])return;
+    seen[cur][i]=1;b.classList.add('on');b.setAttribute('aria-label',label(D[cur].c[i]));count();
+    if(window.gtag)gtag('event','wall_flip',{tool:'wall',side:cur,card:+i+1});};
+  document.querySelector('.tabs').onclick=function(e){var b=e.target.closest('button');if(b&&b.dataset.t!==cur)open(b.dataset.t,true)};
+  // 收入明細：日期、金額、項目、從哪裡來（沒有任何客人資料）
+  var R=[["12/12",2990,"陪跑一個月","老客人升級"],["12/12",199,"文字解讀","IG"],["12/10",199,"文字解讀","脆文章→官方 LINE"],["12/8",799,"五張牌＋通話","老客人回來"],["12/7",799,"五張牌＋通話","脆〈塔羅 × 自媒體〉"],["12/7",799,"五張牌＋通話","IG〈節奏〉"],["12/7",199,"文字解讀","官方 LINE"],["12/6",2990,"陪跑一個月","脆〈不惜〉→官方 LINE"],["12/3",799,"五張牌＋通話","脆私訊"],["12/2",5000,"塔羅教學",""],["12/1",199,"文字解讀","脆私訊"],["11/29",2990,"陪跑一個月","老客人升級"],["11/28",799,"五張牌＋通話","IG〈底氣〉"],["11/27",199,"文字解讀","老客人回來"],["11/26",785,"五張牌＋通話","脆〈離開〉"],["11/26",199,"文字解讀","老客人回來"],["11/25",199,"文字解讀","老客人回來"],["11/25",199,"文字解讀","老客人回來"],["11/25",200,"文字解讀","老客人回來"],["11/24",799,"五張牌＋通話","脆〈我站在男人的角度偷偷告訴妳〉"],["11/22",799,"五張牌＋通話","社群→官方 LINE"],["11/19",799,"五張牌＋通話","老客人回來"],["11/18",2990,"陪跑一個月","老客人升級"],["11/18",799,"五張牌＋通話","脆私訊"],["11/17",799,"五張牌＋通話","IG 私訊→官方 LINE"],["11/17",799,"五張牌＋通話","脆〈今年離開妳的人 一個都不用難過〉"],["11/17",799,"五張牌＋通話","IG〈為什麼妳喜歡的人不喜歡妳〉"],["11/17",399,"文字解讀","脆〈男人只想跟妳玩一玩〉"],["11/17",399,"文字解讀","脆〈男人只想跟妳玩一玩〉"],["11/15",799,"五張牌＋通話","IG 私訊"],["11/14",399,"文字解讀","脆〈女生為什麼都交不到大方的男友〉"],["11/13",799,"五張牌＋通話","脆文章留言"],["11/12",799,"五張牌＋通話","IG〈妳越往前貼 他越往後退〉"],["11/12",799,"五張牌＋通話","老客人回來"],["11/11",799,"五張牌＋通話","IG〈妳越往前貼 他越往後退〉"],["11/11",3000,"運勢解讀","IG 限時動態"],["11/10",799,"五張牌＋通話","IG〈有些離開 是一次次失望之後〉"],["11/9",799,"五張牌＋通話","IG〈命好的女人〉"],["11/8",799,"五張牌＋通話","脆〈雙子座〉"],["11/7",2990,"陪跑一個月","老客人升級"],["11/7",799,"五張牌＋通話","脆〈談不到大方的男人〉"],["11/7",399,"文字解讀","脆〈雙子座〉"],["11/7",399,"文字解讀","官方 LINE"],["11/6",799,"五張牌＋通話","脆〈談不到大方的男人〉"],["11/6",399,"文字解讀","老客人回來"],["11/5",799,"五張牌＋通話","IG 私訊"],["11/3",799,"五張牌＋通話","脆私訊"],["11/3",799,"五張牌＋通話","脆〈雙子座〉"],["11/1",799,"五張牌＋通話","IG 留言"],["11/1",799,"五張牌＋通話","IG 留言"],["10/31",399,"文字解讀",""],["10/30",799,"五張牌＋通話","IG 文章→官方 LINE"],["10/29",799,"五張牌＋通話","IG〈越喜歡一個人越急著付出〉"],["10/29",299,"文字解讀","官方 LINE"],["10/28",799,"五張牌＋通話",""],["10/28",399,"文字解讀",""],["10/27",399,"文字解讀",""]];
+  function list(n){$('l').innerHTML=R.slice(0,n).map(function(r){return '<li><em>'+r[0]+'</em><span>'+r[2]+'</span><b>'+r[1].toLocaleString('en-US')+'</b>'+(r[3]?'<q>'+r[3]+'</q>':'')+'</li>'}).join('')}
+  list(10);
+  $('all').onclick=function(){list(R.length);this.hidden=true;if(window.gtag)gtag('event','wall_list',{tool:'wall'})};
+  open(new URLSearchParams(location.search).get('t'));
+})();
+</script>
+</body>
+</html>
