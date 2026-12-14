@@ -67,6 +67,7 @@ dialog{border:0;color:#f3eee4;font-family:inherit;text-align:center}dialog::back
 #e{background:#24336a;border:1.5px solid #e3c27c;border-radius:22px;padding:26px 20px 8px;width:min(92vw,400px)}#e h2{margin:0;font-size:24px;line-height:1.4;color:#e3c27c;font-weight:900}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){.i{transition:none}}
+#top img{border-radius:16px}#top figcaption{font-size:20px;font-weight:900;color:#e3c27c;margin-top:8px}
 </style>
 </head>
 <body>
@@ -98,7 +99,7 @@ dialog{border:0;color:#f3eee4;font-family:inherit;text-align:center}dialog::back
 (function(){
   // 每張：{k:上面小字, b:大字, s:大字縮小, t:[下面幾行], p:照片}
   var D={
-    tarot:{g:['平常我就是這樣看牌',[['p2','',1395]]],h:'塔羅怎麼變成收入<br>一張一張翻給妳看',s:'這是我自己的成績 每個人不一樣',a:[['我想報名','塔羅報名'],['先通個電話','塔羅通話']],c:[
+    tarot:{top:['q1','現在有一群人 一起在學',591],g:['平常我就是這樣看牌',[['p2','',1395]]],h:'塔羅怎麼變成收入<br>一張一張翻給妳看',s:'這是我自己的成績 每個人不一樣',a:[['我想報名','塔羅報名'],['先通個電話','塔羅通話']],c:[
       {i:'s1',t:['先學會看牌','一張牌 一個畫面']},
       {i:'s2',t:['有講義帶著學','三堂課 一堂一份']},
       {i:'s3',t:['有人帶著學','一起聊 一起練']},
@@ -111,7 +112,7 @@ dialog{border:0;color:#f3eee4;font-family:inherit;text-align:center}dialog::back
       {i:'s10',t:['客人會再回來','每 10 個有 3 個']},
       {i:'s11',t:['第一個整月 58,372','含其他服務。10 月 3,893、11 月 58,372、12 月到 12/14 16,772']},
       {i:'s12',t:['一群人一起學','不用自己摸索']}]},
-    talent:{top:['p3','以前一個人 現在陪一群人',630],g:['一起學 也一起開心',[['g4','一起慶祝',399],['p5','一起做筆記',330]]],h:'從歸零到現在 我怎麼走過來的',s:'每個人走的路不一樣<br>這不是課程保證的結果',a:[['我想報名','天賦報名'],['先聊聊我的狀況','天賦聊聊']],c:[
+    talent:{top:['q2','以前一個人 現在一群人',585],g:['一起學 也一起開心',[['g4','一起慶祝',399],['p3','一起聽課',420]]],h:'從歸零到現在 我怎麼走過來的',s:'每個人走的路不一樣<br>這不是課程保證的結果',a:[['我想報名','天賦報名'],['先聊聊我的狀況','天賦聊聊']],c:[
       {p:'ramen',k:'30 歲',t:['我開了一家拉麵店','以為人生已經穩了']},
       {b:'34 歲',s:1,t:['因為一段感情','全部歸零','還睡過公園']},
       {k:'後來',t:['我看懂自己的天賦','才重新站起來']},
@@ -134,9 +135,9 @@ dialog{border:0;color:#f3eee4;font-family:inherit;text-align:center}dialog::back
     ['a1','a2'].forEach(function(id,i){var a=$(id),x=d.a[i];a.textContent=x[0];a.dataset.ac='wall-'+cur+'-'+(i?'talk':'join');a.target='_blank';a.rel='noopener';
       var y=document.querySelector('#e a:nth-of-type('+(i+1)+')');if(cur==='tarot'){y.textContent=x[0];y.dataset.ac='wall-tarot-end-'+(i?'talk':'join');y.target='_blank';y.rel='noopener'}
       a.href=MOB?'https://line.me/R/oaMessage/%40954eyitk/?'+encodeURIComponent(x[1]):'https://lin.ee/7TJ603O';if(cur==='tarot')y.href=a.href;});
-    var P=function(x){return '<figure><img src="'+x[0]+'.jpg" alt="'+(x[1]||d.g[0])+'" width="'+(d.top&&x!==d.top?600:900)+'" height="'+x[2]+'" loading="lazy">'+(x[1]?'<figcaption>'+x[1]+'</figcaption>':'')+'</figure>'};
+    var P=function(x){return '<figure><img src="'+x[0]+'.jpg" alt="'+(x[1]||d.g[0])+'" width="'+(d.g[1].length>1&&x!==d.top?600:900)+'" height="'+x[2]+'" loading="lazy">'+(x[1]?'<figcaption>'+x[1]+'</figcaption>':'')+'</figure>'};
     $('top').hidden=!d.top;$('top').innerHTML=d.top?P(d.top).replace(/<.?figure>/g,''):'';
-    $('p').innerHTML='<h2>'+d.g[0]+'</h2><div'+(d.top?' class="two"':'')+'>'+d.g[1].map(P).join('')+'</div>';
+    $('p').innerHTML='<h2>'+d.g[0]+'</h2><div'+(d.g[1].length>1?' class="two"':'')+'>'+d.g[1].map(P).join('')+'</div>';
     count();
     if(push){var u=new URL(location);u.searchParams.set('t',cur);history.replaceState(null,'',u)}}
   var done=0;
