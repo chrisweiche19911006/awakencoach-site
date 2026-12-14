@@ -8,11 +8,17 @@
   }catch(e){}
   var GA='G-XXGFTRK3QS',gs=document.createElement('script');gs.async=true;gs.src='https://www.googletagmanager.com/gtag/js?id='+GA;document.head.appendChild(gs);
   window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',GA);
-  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="lin.ee"]');if(a)gtag('event','line_click',{page:location.pathname});
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="lin.ee"],a[href*="line.me/R/oaMessage"]');if(a)gtag('event','line_click',{page:location.pathname});
     var c=e.target.closest&&e.target.closest('[data-ac]');if(c)gtag('event','cta_click',{cta:c.dataset.ac,page:location.pathname});});
   // 結果頁下一步：私訊＋活動（過了 EV_END 活動卡和＋號「報名小課」自動不顯示）（<div class="ac-next" data-tool="x"></div>）
   var IGDM='https://ig.me/m/chrisweiche1006',FORM='https://docs.google.com/forms/d/e/1FAIpQLSdlXvASgeAfJBT9IRQvanXCnOdNZ1JKSSKeNTjzBG35-FVDBQ/viewform',EV_END=Date.parse('2026-12-13T14:00:00+08:00'),evOn=Date.now()<EV_END;
-  function fill(){document.querySelectorAll('.ac-next:not([data-done])').forEach(function(d){d.dataset.done=1;
+  // 四個工具的結果下面第一顆按鈕：手機開官方 LINE 並帶好「想看他心裡」；電腦版 LINE 不支援帶字，改開加好友連結
+  var SEE=['real-or-play','match','read-no-reply','giver'],UA=navigator.userAgent,
+    MOB=/Android|iPhone|iPad|iPod/i.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1),
+    SEEURL=MOB?'https://line.me/R/oaMessage/%40954eyitk/?'+encodeURIComponent('想看他心裡'):'https://lin.ee/7TJ603O';
+  function see(d){if(SEE.indexOf(d.dataset.tool)<0)return;document.body.classList.add('has-see');
+    d.insertAdjacentHTML('beforebegin','<div class="ac-see"><p>測驗看的是他做了什麼 牌看的是他心裡怎麼想</p><a data-ac="see-heart" href="'+SEEURL+'" target="_blank" rel="noopener">想看他心裡怎麼想</a></div>');}
+  function fill(){document.querySelectorAll('.ac-next:not([data-done])').forEach(function(d){d.dataset.done=1;see(d);
     d.innerHTML='<div class="acn"><p>看完結果還是卡卡的？把這個結果傳給我，我陪妳一起看</p><a data-ac="dm" href="'+IGDM+'" target="_blank" rel="noopener">私訊 Chen 聊聊</a></div>'+
      (evOn?'<div class="acn acn-ev"><p>12/13（日）下午 14:00–17:00<br>三重工作室，生日講座</p><a data-ac="event1213" href="'+FORM+'" target="_blank" rel="noopener">報名 12/13 這場</a></div>':'');
     if(d.dataset.tool&&!d.dataset.nodone)window.acDone(d.dataset.tool);});}

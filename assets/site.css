@@ -43,3 +43,9 @@ body{background:var(--bg);color:var(--ink);font-family:"Noto Sans TC",system-ui,
 .acn a{display:inline-block;background:#1d2340;color:#fff;text-decoration:none;font-weight:700;padding:11px 20px;border-radius:999px}
 .acn-ev a{background:#b8893a}
 .acn small{display:block;margin-top:8px;color:#8a6a2e;font-size:13px}
+/* 結果下面的主按鈕；有它的頁面，其他 LINE／私訊按鈕改成外框當次要 */
+.ac-see{margin:22px 0 18px;text-align:center}
+.ac-see p{margin:0 0 10px;font-size:15px;line-height:1.6;text-wrap:balance}
+.ac-see a{display:block;background:#06c755;color:#fff;text-decoration:none;font-weight:900;font-size:21px;padding:18px 16px;border-radius:999px;box-shadow:0 8px 22px rgba(6,199,85,.35)}
+body.has-see .acn a{background:none;color:#1d2340;border:1.5px solid #1d2340}
+body.has-see .cta a[href*="lin.ee"]{background:none;color:inherit;border:1.5px solid currentColor;box-shadow:none}
