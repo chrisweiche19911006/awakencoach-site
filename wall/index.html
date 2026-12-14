@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>點一張，翻一張｜覺醒教練 Chen</title>
-<meta name="description" content="蓋著的牌，點一張翻一張，看看我是怎麼走到現在的。">
+<meta name="description" content="蓋著的牌，點一張翻一張，看塔羅怎麼一步一步變成收入。">
 <link rel="preload" as="image" href="back.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
@@ -60,6 +60,11 @@ figure{margin:0 0 14px}figure img{display:block;width:100%;height:auto;border-ra
 .next{display:grid;gap:12px;margin-top:16px}
 .next a{display:block;text-decoration:none;font-weight:700;font-size:17px;padding:14px;border-radius:999px;color:#f3eee4;border:1.5px solid #8f8cab}
 .next a:first-child{background:#06c755;border-color:#06c755;color:#fff;font-weight:900;font-size:19px;padding:18px 12px;box-shadow:0 8px 22px rgba(6,199,85,.35)}
+.b em{position:absolute;left:50%;bottom:9%;transform:translateX(-50%);white-space:nowrap;font-style:normal;font-weight:900;font-size:17px;line-height:1;color:#1b2240;background:#e3c27c;border-radius:99px;padding:8px 14px}
+.f.im{background-size:cover;background-position:center;padding:0}
+dialog{border:0;color:#f3eee4;font-family:inherit;text-align:center}dialog::backdrop{background:rgba(8,12,30,.82)}
+#v{background:none;padding:0;max-width:none;width:min(94vw,66vh,520px)}#v img{display:block;width:100%;border-radius:18px}#v button,#e button{border:0;background:none;color:#e4e0ee;font:700 16px/1 inherit;font-family:inherit;padding:16px;margin-top:4px}
+#e{background:#24336a;border:1.5px solid #e3c27c;border-radius:22px;padding:26px 20px 8px;width:min(92vw,400px)}#e h2{margin:0;font-size:24px;line-height:1.4;color:#e3c27c;font-weight:900}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){.i{transition:none}}
 </style>
@@ -68,6 +73,9 @@ figure{margin:0 0 14px}figure img{display:block;width:100%;height:auto;border-ra
 <main>
   <div class="tabs"><button type="button" data-t="tarot">塔羅斜槓</button><button type="button" data-t="talent">找到天賦</button></div>
   <h1 id="h"></h1><figure id="top"></figure>
+  <p id="n" aria-live="polite"></p>
+  <div class="grid" id="g"></div>
+  <section id="p"></section>
   <section id="m" class="box">
     <h2>每月成績單</h2>
     <dl><div><dt>10 月<i>27 號才開始</i></dt><dd>3,893<i>7 筆</i></dd></div>
@@ -76,9 +84,6 @@ figure{margin:0 0 14px}figure img{display:block;width:100%;height:auto;border-ra
     <div class="bar" role="img" aria-label="12 月目標 50,000 元，到 12/12 是 14,972 元"><b></b></div>
     <p class="goal"><span>現在 14,972</span><span>12 月目標 50,000</span></p>
   </section>
-  <p id="n" aria-live="polite"></p>
-  <div class="grid" id="g"></div>
-  <section id="p"></section>
   <section id="r" class="box">
     <h2>每一筆怎麼來的</h2>
     <ul id="l"></ul>
@@ -87,19 +92,23 @@ figure{margin:0 0 14px}figure img{display:block;width:100%;height:auto;border-ra
   <small id="s"></small>
   <div class="next"><a id="a1"></a><a id="a2"></a></div>
 </main>
+<dialog id="v"></dialog>
+<dialog id="e"><h2>妳也可以從這裡開始</h2><div class="next"><a></a><a></a></div><button type="button">先看看下面的明細</button></dialog>
 <script>
 (function(){
   // 每張：{k:上面小字, b:大字, s:大字縮小, t:[下面幾行], p:照片}
   var D={
-    tarot:{g:['現在有一群人 一起在學',[['g1','圍在一起上課',599],['g2','一起看牌',331]]],h:'我用塔羅走了多遠',s:'這是我自己的成績 每個人不一樣',a:[['我想報名','塔羅報名'],['先通個電話','塔羅通話']],c:[
-      {k:'從第一筆到現在',b:'47 天',t:['10/27 到 12/12']},
-      {k:'這段時間接了',b:'57 筆',t:['含一筆教學']},
-      {p:'teach',t:['看牌 就是這樣','一張一張帶']},
-      {k:'總收入',b:'53,387',s:1,t:['元（含教學）']},
-      {k:'客人解牌後說',t:['讓我更清楚知道','要怎麼與對方相處']},
-      {k:'每 10 個客人',b:'3 個',t:['會再回來找我']},
-      {k:'客人抽牌後說',t:['至少覺得現在','一路上有人指引']},
-      {k:'三堂課會學到',t:['看牌','接客人','Threads 發文']}]},
+    tarot:{g:['現在有一群人 一起在學',[['g1','圍在一起上課',599],['g2','一起看牌',331]]],h:'塔羅怎麼變成收入<br>一張一張翻給妳看',s:'這是我自己的成績 每個人不一樣',a:[['我想報名','塔羅報名'],['先通個電話','塔羅通話']],c:[
+      {i:'s1',t:['先學會看牌','一張牌 一個畫面']},
+      {i:'s2',t:['有講義帶著學','三堂課 一堂一份']},
+      {i:'s3',t:['發一篇文','這一篇帶進 2 筆']},
+      {i:'s4',t:['有人留言 私訊','示意圖 從聊她的事開始']},
+      {i:'s5',t:['把牌攤開','一張一張講給對方聽']},
+      {i:'s6',t:['10/27 第一筆 399','就這樣開始了']},
+      {i:'s7',t:['她可以選','文字解讀 199、五張牌＋通話 799、陪跑一個月 2,990']},
+      {i:'s8',t:['客人會再回來','每 10 個有 3 個']},
+      {i:'s9',t:['第一個整月 11 月','39 筆 34,522 元，10 月 3,893 元，12 月到 12/12 14,972 元']},
+      {i:'s10',t:['一群人一起學','不用自己摸索']}]},
     talent:{top:['g3','以前一個人 現在一群人',617],g:['一起學 也一起開心',[['g4','一起慶祝',399],['g5','一起做筆記',399]]],h:'從歸零到現在 我怎麼走過來的',s:'每個人走的路不一樣<br>這不是課程保證的結果',a:[['我想報名','天賦報名'],['先聊聊我的狀況','天賦聊聊']],c:[
       {p:'ramen',k:'30 歲',t:['我開了一家拉麵店','以為人生已經穩了']},
       {b:'34 歲',s:1,t:['因為一段感情','全部歸零','還睡過公園']},
@@ -113,23 +122,28 @@ figure{margin:0 0 14px}figure img{display:block;width:100%;height:auto;border-ra
   var UA=navigator.userAgent,MOB=/Android|iPhone|iPad|iPod/i.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1);
   function L(a){return a.map(function(x){return '<span>'+x+'</span>'}).join('')}
   function count(){var n=Object.keys(seen[cur]).length,m=D[cur].c.length;
-    $('n').textContent=n===0?'點一張 翻一張':n<m?'翻開 '+n+' 張 還有 '+(m-n)+' 張':'全部翻開了';}
-  function face(c){return '<span class="f'+(c.p?' p" style="background-image:url('+c.p+'.jpg)':'')+'">'+(c.x?'<span class="a">':'')+(c.k?'<span class="k">'+c.k+(c.j?'<span>'+c.j+'</span>':'')+'</span>':'')+
+    $('n').textContent=n===0?'點一張 翻一張':n<m?'翻開 '+n+' 張 還有 '+(m-n)+' 張':(cur==='tarot'?'全部翻開了 再點一張可以放大':'全部翻開了');}
+  function face(c){if(c.i)return '<span class="f im" style="background-image:url('+c.i+'.jpg?4)"></span>';return '<span class="f'+(c.p?' p" style="background-image:url('+c.p+'.jpg)':'')+'">'+(c.x?'<span class="a">':'')+(c.k?'<span class="k">'+c.k+(c.j?'<span>'+c.j+'</span>':'')+'</span>':'')+
     (c.b?'<span class="big'+(c.s?' s':'')+'">'+c.b+'</span>':'')+(c.m?'<span class="mo">'+c.m+'</span>':'')+'<span class="t">'+L(c.t)+'</span>'+(c.x?'</span><span class="x">'+(c.x[0]?'<u>原本</u><span class="t">'+L(c.x[0])+'</span>':'<u>'+c.k+'</u>')+'<u class="y">後來</u><span class="t">'+L(c.x[1])+'</span>'+(c.m?'<span class="mo">'+c.m+'</span>':'')+'</span><span class="k h">'+'再點一下 看'+(c.x[0]?'原本→後來':'怎麼來的')+'</span>':'')+'</span>'}
   function open(t,push){cur=D[t]?t:'tarot';var d=D[cur];
     document.querySelectorAll('.tabs button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.t===cur)});
-    $('h').textContent=d.h;$('s').innerHTML=d.s;$('m').hidden=$('r').hidden=cur!=='tarot';
-    $('g').innerHTML=d.c.map(function(c,i){var o=seen[cur][i];return '<button type="button" class="c'+(o?' on':'')+'" data-i="'+i+'" aria-label="'+(o?label(c):'第 '+(i+1)+' 張 蓋著的牌')+'"><span class="i"><span class="b"></span>'+face(c)+'</span></button>'}).join('');
+    $('h').innerHTML=d.h;$('s').innerHTML=d.s;$('m').hidden=$('r').hidden=cur!=='tarot';
+    $('g').innerHTML=d.c.map(function(c,i){var o=seen[cur][i];return '<button type="button" class="c'+(o?' on':'')+'" data-i="'+i+'" aria-label="'+(o?label(c):'第 '+(i+1)+' 張 蓋著的牌')+'"><span class="i"><span class="b">'+(c.i?'<em>第 '+(i+1)+' 步</em>':'')+'</span>'+face(c)+'</span></button>'}).join('');
     ['a1','a2'].forEach(function(id,i){var a=$(id),x=d.a[i];a.textContent=x[0];a.dataset.ac='wall-'+cur+'-'+(i?'talk':'join');a.target='_blank';a.rel='noopener';
-      a.href=MOB?'https://line.me/R/oaMessage/%40954eyitk/?'+encodeURIComponent(x[1]):'https://lin.ee/7TJ603O';});
+      var y=document.querySelector('#e a:nth-of-type('+(i+1)+')');if(cur==='tarot'){y.textContent=x[0];y.dataset.ac='wall-tarot-end-'+(i?'talk':'join');y.target='_blank';y.rel='noopener'}
+      a.href=MOB?'https://line.me/R/oaMessage/%40954eyitk/?'+encodeURIComponent(x[1]):'https://lin.ee/7TJ603O';if(cur==='tarot')y.href=a.href;});
     var P=function(x){return '<figure><img src="'+x[0]+'.jpg" alt="'+x[1]+'" width="'+(d.top&&x!==d.top?600:900)+'" height="'+x[2]+'" loading="lazy"><figcaption>'+x[1]+'</figcaption></figure>'};
     $('top').hidden=!d.top;$('top').innerHTML=d.top?P(d.top).replace(/<.?figure>/g,''):'';
     $('p').innerHTML='<h2>'+d.g[0]+'</h2><div'+(d.top?' class="two"':'')+'>'+d.g[1].map(P).join('')+'</div>';
     count();
     if(push){var u=new URL(location);u.searchParams.set('t',cur);history.replaceState(null,'',u)}}
+  var done=0;
+  function big(c){$('v').innerHTML='<img src="'+c.i+'.jpg?4" alt="'+label(c)+'"><button type="button">關閉</button>';$('v').showModal()}
+  $('v').onclick=function(){this.close()};$('e').onclick=function(e){if(e.target===this||e.target.closest('button'))this.close()};
   function label(c){return [c.k,c.j,c.b,c.m].concat(c.t).filter(Boolean).join(' ')}
-  $('g').onclick=function(e){var b=e.target.closest('.c');if(!b)return;var i=b.dataset.i;if(seen[cur][i]){var c=D[cur].c[i];if(c.x){var o=b.classList.toggle('more');b.querySelector('.h').textContent=o?'點一下 翻回去':'再點一下 看'+(c.x[0]?'原本→後來':'怎麼來的');b.setAttribute('aria-label',label(c)+(o?' 原本 '+(c.x[0]||[]).concat('後來',c.x[1]).join(' '):''))}return}
+  $('g').onclick=function(e){var b=e.target.closest('.c');if(!b)return;var i=b.dataset.i;if(seen[cur][i]){var c=D[cur].c[i];if(c.i){big(c);return}if(c.x){var o=b.classList.toggle('more');b.querySelector('.h').textContent=o?'點一下 翻回去':'再點一下 看'+(c.x[0]?'原本→後來':'怎麼來的');b.setAttribute('aria-label',label(c)+(o?' 原本 '+(c.x[0]||[]).concat('後來',c.x[1]).join(' '):''))}return}
     seen[cur][i]=1;b.classList.add('on');b.setAttribute('aria-label',label(D[cur].c[i]));count();
+    if(D[cur].c[i].i&&Object.keys(seen[cur]).length===D[cur].c.length&&!done){done=1;setTimeout(function(){if(cur==='tarot')$('e').showModal()},1600)}
     if(window.gtag)gtag('event','wall_flip',{tool:'wall',side:cur,card:+i+1});};
   document.querySelector('.tabs').onclick=function(e){var b=e.target.closest('button');if(b&&b.dataset.t!==cur)open(b.dataset.t,true)};
   // 收入明細：日期、金額、項目、從哪裡來（沒有任何客人資料）
