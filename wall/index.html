@@ -104,17 +104,17 @@ figure{margin:0 0 14px}figure img{display:block;width:100%;height:auto;border-ra
       {p:'ramen',k:'30 歲',t:['我開了一家拉麵店','以為人生已經穩了']},
       {b:'34 歲',s:1,t:['因為一段感情','全部歸零','還睡過公園']},
       {k:'後來',t:['我看懂自己的天賦','才重新站起來']},
-      {k:'很會寫文章的人',m:'每月多 8,000',t:['清掉卡債','＋ 重新配置'],x:[['醫療險和卡債壓著','卡債利息很高'],['用寫文章變成收入','清掉卡債 重新配置']]},
-      {k:'家庭主婦',m:'每月多 4 萬',t:['開始學習','＋ 資產重新配置'],x:[['家裡支出入不敷出'],['開始出來學','怎麼幫助別人','再把錢重新安排']]},
-      {k:'療癒工作者',t:['以前有多少花多少','現在開始存錢'],x:[['很會賺','但賺多少花多少'],['開始有','存錢的習慣']]},
-      {k:'療癒工作者',m:'每月多 3 萬多',t:['用天賦做事','＋ 配置留下來'],x:[0,['用天賦做事','配置留下來']]},
+      {k:'學員 A',j:'很會寫文章',m:'每月多 8,000',t:['清掉卡債','＋ 重新配置'],x:[['卡債壓著','利息很高'],['用寫文章變成收入','清掉卡債 重新配置']]},
+      {k:'學員 B',j:'家庭主婦',m:'每月多 4 萬',t:['開始學習','＋ 資產重新配置'],x:[['家裡支出入不敷出'],['開始出來學','怎麼幫助別人','再把錢重新安排']]},
+      {k:'學員 C',j:'療癒工作',t:['以前有多少花多少','現在開始存錢'],x:[['很會賺','但賺多少花多少'],['開始有','存錢的習慣']]},
+      {k:'學員 D',j:'療癒工作',m:'每月多 3 萬多',t:['用天賦做事','＋ 配置留下來'],x:[0,['用天賦做事','配置留下來']]},
       {p:'class',t:['現在有一群人','一起上課']}]}};
   var $=function(i){return document.getElementById(i)},seen={tarot:{},talent:{}},cur;
   var UA=navigator.userAgent,MOB=/Android|iPhone|iPad|iPod/i.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1);
   function L(a){return a.map(function(x){return '<span>'+x+'</span>'}).join('')}
   function count(){var n=Object.keys(seen[cur]).length,m=D[cur].c.length;
     $('n').textContent=n===0?'點一張 翻一張':n<m?'翻開 '+n+' 張 還有 '+(m-n)+' 張':'全部翻開了';}
-  function face(c){return '<span class="f'+(c.p?' p" style="background-image:url('+c.p+'.jpg)':'')+'">'+(c.x?'<span class="a">':'')+(c.k?'<span class="k">'+c.k+'</span>':'')+
+  function face(c){return '<span class="f'+(c.p?' p" style="background-image:url('+c.p+'.jpg)':'')+'">'+(c.x?'<span class="a">':'')+(c.k?'<span class="k">'+c.k+(c.j?'<span>'+c.j+'</span>':'')+'</span>':'')+
     (c.b?'<span class="big'+(c.s?' s':'')+'">'+c.b+'</span>':'')+(c.m?'<span class="mo">'+c.m+'</span>':'')+'<span class="t">'+L(c.t)+'</span>'+(c.x?'</span><span class="x">'+(c.x[0]?'<u>原本</u><span class="t">'+L(c.x[0])+'</span>':'<u>'+c.k+'</u>')+'<u class="y">後來</u><span class="t">'+L(c.x[1])+'</span>'+(c.m?'<span class="mo">'+c.m+'</span>':'')+'</span><span class="k h">'+'再點一下 看'+(c.x[0]?'原本→後來':'怎麼來的')+'</span>':'')+'</span>'}
   function open(t,push){cur=D[t]?t:'tarot';var d=D[cur];
     document.querySelectorAll('.tabs button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.t===cur)});
@@ -127,7 +127,7 @@ figure{margin:0 0 14px}figure img{display:block;width:100%;height:auto;border-ra
     $('p').innerHTML='<h2>'+d.g[0]+'</h2><div'+(d.top?' class="two"':'')+'>'+d.g[1].map(P).join('')+'</div>';
     count();
     if(push){var u=new URL(location);u.searchParams.set('t',cur);history.replaceState(null,'',u)}}
-  function label(c){return [c.k,c.b,c.m].concat(c.t).filter(Boolean).join(' ')}
+  function label(c){return [c.k,c.j,c.b,c.m].concat(c.t).filter(Boolean).join(' ')}
   $('g').onclick=function(e){var b=e.target.closest('.c');if(!b)return;var i=b.dataset.i;if(seen[cur][i]){var c=D[cur].c[i];if(c.x){var o=b.classList.toggle('more');b.querySelector('.h').textContent=o?'點一下 翻回去':'再點一下 看'+(c.x[0]?'原本→後來':'怎麼來的');b.setAttribute('aria-label',label(c)+(o?' 原本 '+(c.x[0]||[]).concat('後來',c.x[1]).join(' '):''))}return}
     seen[cur][i]=1;b.classList.add('on');b.setAttribute('aria-label',label(D[cur].c[i]));count();
     if(window.gtag)gtag('event','wall_flip',{tool:'wall',side:cur,card:+i+1});};
