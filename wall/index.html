@@ -98,17 +98,19 @@ dialog{border:0;color:#f3eee4;font-family:inherit;text-align:center}dialog::back
 (function(){
   // 每張：{k:上面小字, b:大字, s:大字縮小, t:[下面幾行], p:照片}
   var D={
-    tarot:{g:['現在有一群人 一起在學',[['p6','圍在一起上課',599],['p2','平常我就是這樣看牌',1395]]],h:'塔羅怎麼變成收入<br>一張一張翻給妳看',s:'這是我自己的成績 每個人不一樣',a:[['我想報名','塔羅報名'],['先通個電話','塔羅通話']],c:[
+    tarot:{g:['平常我就是這樣看牌',[['p2','',1395]]],h:'塔羅怎麼變成收入<br>一張一張翻給妳看',s:'這是我自己的成績 每個人不一樣',a:[['我想報名','塔羅報名'],['先通個電話','塔羅通話']],c:[
       {i:'s1',t:['先學會看牌','一張牌 一個畫面']},
       {i:'s2',t:['有講義帶著學','三堂課 一堂一份']},
-      {i:'s3',t:['發一篇文','這一篇帶進 2 筆']},
-      {i:'s4',t:['有人留言 私訊','示意圖 從聊她的事開始']},
-      {i:'s5',t:['把牌攤開','一張一張講給對方聽']},
-      {i:'s6',t:['10/27 第一筆 399','就這樣開始了']},
-      {i:'s7',t:['她可以選','文字解讀 199、五張牌＋通話 799、陪跑一個月 2,990']},
-      {i:'s8',t:['客人會再回來','每 10 個有 3 個']},
-      {i:'s9',t:['第一個整月 58,372','含其他服務。10 月 3,893、11 月 58,372、12 月到 12/14 16,772']},
-      {i:'s10',t:['一群人一起學','不用自己摸索']}]},
+      {i:'s3',t:['有人帶著學','一起聊 一起練']},
+      {i:'s4',t:['發一篇文','這一篇帶進 2 筆']},
+      {i:'s5',t:['有人留言 私訊','示意圖 從聊她的事開始']},
+      {i:'s6',t:['有人來找我解牌','三張牌 先看現在']},
+      {i:'s7',t:['把牌攤開','一張一張講給對方聽']},
+      {i:'s8',t:['10/27 第一筆 399','就這樣開始了']},
+      {i:'s9',t:['她可以選','文字解讀 199、五張牌＋通話 799、陪跑一個月 2,990']},
+      {i:'s10',t:['客人會再回來','每 10 個有 3 個']},
+      {i:'s11',t:['第一個整月 58,372','含其他服務。10 月 3,893、11 月 58,372、12 月到 12/14 16,772']},
+      {i:'s12',t:['一群人一起學','不用自己摸索']}]},
     talent:{top:['p3','以前一個人 現在陪一群人',630],g:['一起學 也一起開心',[['g4','一起慶祝',399],['p5','一起做筆記',330]]],h:'從歸零到現在 我怎麼走過來的',s:'每個人走的路不一樣<br>這不是課程保證的結果',a:[['我想報名','天賦報名'],['先聊聊我的狀況','天賦聊聊']],c:[
       {p:'ramen',k:'30 歲',t:['我開了一家拉麵店','以為人生已經穩了']},
       {b:'34 歲',s:1,t:['因為一段感情','全部歸零','還睡過公園']},
@@ -123,7 +125,7 @@ dialog{border:0;color:#f3eee4;font-family:inherit;text-align:center}dialog::back
   function L(a){return a.map(function(x){return '<span>'+x+'</span>'}).join('')}
   function count(){var n=Object.keys(seen[cur]).length,m=D[cur].c.length;
     $('n').textContent=n===0?'點一張 翻一張':n<m?'翻開 '+n+' 張 還有 '+(m-n)+' 張':(cur==='tarot'?'全部翻開了 再點一張可以放大':'全部翻開了');}
-  function face(c){if(c.i)return '<span class="f im" style="background-image:url('+c.i+'.jpg?7)"></span>';return '<span class="f'+(c.p?' p" style="background-image:url('+c.p+'.jpg)':'')+'">'+(c.x?'<span class="a">':'')+(c.k?'<span class="k">'+c.k+(c.j?'<span>'+c.j+'</span>':'')+'</span>':'')+
+  function face(c){if(c.i)return '<span class="f im" style="background-image:url('+c.i+'.jpg?9)"></span>';return '<span class="f'+(c.p?' p" style="background-image:url('+c.p+'.jpg)':'')+'">'+(c.x?'<span class="a">':'')+(c.k?'<span class="k">'+c.k+(c.j?'<span>'+c.j+'</span>':'')+'</span>':'')+
     (c.b?'<span class="big'+(c.s?' s':'')+'">'+c.b+'</span>':'')+(c.m?'<span class="mo">'+c.m+'</span>':'')+'<span class="t">'+L(c.t)+'</span>'+(c.x?'</span><span class="x">'+(c.x[0]?'<u>原本</u><span class="t">'+L(c.x[0])+'</span>':'<u>'+c.k+'</u>')+'<u class="y">後來</u><span class="t">'+L(c.x[1])+'</span>'+(c.m?'<span class="mo">'+c.m+'</span>':'')+'</span><span class="k h">'+'再點一下 看'+(c.x[0]?'原本→後來':'怎麼來的')+'</span>':'')+'</span>'}
   function open(t,push){cur=D[t]?t:'tarot';var d=D[cur];
     document.querySelectorAll('.tabs button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.t===cur)});
@@ -132,13 +134,13 @@ dialog{border:0;color:#f3eee4;font-family:inherit;text-align:center}dialog::back
     ['a1','a2'].forEach(function(id,i){var a=$(id),x=d.a[i];a.textContent=x[0];a.dataset.ac='wall-'+cur+'-'+(i?'talk':'join');a.target='_blank';a.rel='noopener';
       var y=document.querySelector('#e a:nth-of-type('+(i+1)+')');if(cur==='tarot'){y.textContent=x[0];y.dataset.ac='wall-tarot-end-'+(i?'talk':'join');y.target='_blank';y.rel='noopener'}
       a.href=MOB?'https://line.me/R/oaMessage/%40954eyitk/?'+encodeURIComponent(x[1]):'https://lin.ee/7TJ603O';if(cur==='tarot')y.href=a.href;});
-    var P=function(x){return '<figure><img src="'+x[0]+'.jpg" alt="'+x[1]+'" width="'+(d.top&&x!==d.top?600:900)+'" height="'+x[2]+'" loading="lazy"><figcaption>'+x[1]+'</figcaption></figure>'};
+    var P=function(x){return '<figure><img src="'+x[0]+'.jpg" alt="'+(x[1]||d.g[0])+'" width="'+(d.top&&x!==d.top?600:900)+'" height="'+x[2]+'" loading="lazy">'+(x[1]?'<figcaption>'+x[1]+'</figcaption>':'')+'</figure>'};
     $('top').hidden=!d.top;$('top').innerHTML=d.top?P(d.top).replace(/<.?figure>/g,''):'';
     $('p').innerHTML='<h2>'+d.g[0]+'</h2><div'+(d.top?' class="two"':'')+'>'+d.g[1].map(P).join('')+'</div>';
     count();
     if(push){var u=new URL(location);u.searchParams.set('t',cur);history.replaceState(null,'',u)}}
   var done=0;
-  function big(c){$('v').innerHTML='<img src="'+c.i+'.jpg?7" alt="'+label(c)+'"><button type="button">關閉</button>';$('v').showModal()}
+  function big(c){$('v').innerHTML='<img src="'+c.i+'.jpg?9" alt="'+label(c)+'"><button type="button">關閉</button>';$('v').showModal()}
   $('v').onclick=function(){this.close()};$('e').onclick=function(e){if(e.target===this||e.target.closest('button'))this.close()};
   function label(c){return [c.k,c.j,c.b,c.m].concat(c.t).filter(Boolean).join(' ')}
   $('g').onclick=function(e){var b=e.target.closest('.c');if(!b)return;var i=b.dataset.i;if(seen[cur][i]){var c=D[cur].c[i];if(c.i){big(c);return}if(c.x){var o=b.classList.toggle('more');b.querySelector('.h').textContent=o?'點一下 翻回去':'再點一下 看'+(c.x[0]?'原本→後來':'怎麼來的');b.setAttribute('aria-label',label(c)+(o?' 原本 '+(c.x[0]||[]).concat('後來',c.x[1]).join(' '):''))}return}
