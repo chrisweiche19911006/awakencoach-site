@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>抽一張牌，看妳今天的感情狀態｜覺醒教練 Chen</title>
+<meta name="description" content="憑感覺點一下，抽一張牌，看看妳今天的感情狀態和一個今天就能做的小動作。一天一張，不用填資料。">
+<link rel="canonical" href="https://awakencoach.tw/today-card/">
+<meta property="og:title" content="抽一張牌，看妳今天的感情狀態">
+<meta property="og:description" content="憑感覺點一下，一天一張。">
+<meta property="og:url" content="https://awakencoach.tw/today-card/">
+<meta property="og:image" content="https://awakencoach.tw/today-card/back.jpg">
+<meta property="og:type" content="website">
+<link rel="preload" as="image" href="back.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#131c3b;color:#f3eee4;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.6}
+.fab{display:none}
+main{max-width:460px;margin:0 auto;padding:22px 18px 48px;text-align:center}
+h1{font-size:23px;line-height:1.5;margin:0 0 18px;font-weight:900}
+h1 span{display:block}
+#draw{display:block;margin:0 auto;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .22s ease-in}
+#draw img{display:block;width:auto;height:min(58vh,480px);border-radius:16px;box-shadow:0 14px 36px rgba(0,0,0,.5);animation:b 2.6s ease-in-out infinite}
+#draw:focus-visible{outline:3px solid #e3c27c;outline-offset:6px;border-radius:16px}
+@keyframes b{50%{transform:translateY(-7px)}}
+#card{display:block;width:min(82vw,370px);height:auto;aspect-ratio:9/16;margin:0 auto;border-radius:14px;background:#1b2750;transition:transform .25s ease-out}
+.flat{transform:scaleX(0)}
+small{display:block;font-size:14px;color:#c9c6d6;margin-top:10px}
+#again{color:#e3c27c;margin-top:4px}
+.next{display:grid;gap:12px;margin-top:20px}
+.next a{display:block;text-decoration:none;font-weight:700;font-size:17px;padding:14px;border-radius:999px;color:#f3eee4;border:1.5px solid #8f8cab}
+.next a:first-child{background:#06c755;border-color:#06c755;color:#fff;font-weight:900;font-size:19px;padding:18px 12px;box-shadow:0 8px 22px rgba(6,199,85,.35)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){#draw img{animation:none}#draw,#card{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <section id="before">
+    <h1><span>憑感覺點一下</span><span>抽今天的感情狀態</span></h1>
+    <button id="draw" type="button" aria-label="點一下翻開今天的牌"><img src="back.jpg" alt="蓋著的牌" width="600" height="1000"></button>
+  </section>
+  <section id="after" hidden>
+    <img id="card" alt="" width="810" height="1440">
+    <small>長按可以存下來</small>
+    <small id="again" hidden>今天的牌已經翻開了 明天再來</small>
+    <div class="next">
+      <a data-ac="today-heart" data-say="想看他心裡">有說中 想看他心裡怎麼想</a>
+      <a data-ac="today-learn" data-say="學塔羅">我也想自己學會抽牌</a>
+      <a data-ac="today-talent" data-say="找天賦">找到我的天賦</a>
+    </div>
+  </section>
+</main>
+<script>
+(function(){
+  var C=[["甲木","妳心裡有個新的方向 只是還沒站穩","找一個信得過的人 說說妳想改變什麼"],["乙木","妳很在意 所以話到嘴邊又收回來","把想說的話打在備忘錄 只寫一句"],["丙火","妳現在心裡有火 一開口很容易講重","想回訊息之前 先去倒一杯水"],["丁火","妳心裡那點熱 慢慢回來了","做一件以前會讓妳開心的小事 十分鐘就好"],["戊土","妳習慣自己扛 累了也不太說","挑一件不是妳該扛的事 先放下"],["己土","妳守著一個想法很久 越想越不肯退","寫下妳最堅持的那一點 再問自己在怕什麼"],["庚金","妳其實知道界線在哪 只差開口","把「我不想」練習說出口一次"],["辛金","妳明明有感覺 卻一直叫自己別陷太深","寫下一件妳其實很在意的事 給自己看就好"],["壬水","妳心裡很亂 需要一點自己的空間","關掉通知半小時 出門走一走"],["癸水","妳累到不想再解釋 話越來越少","先不解釋 給自己安靜十五分鐘"],["子","妳的情緒還沒沉下來 現在急著談會更亂","先別做決定 明天再看一次"],["丑","妳一直在慢慢種 只是還沒看到結果","寫下這個月妳做到的一件小事"],["寅","妳想往前走了 腳步還有一點猶豫","挑一件拖很久的事 先做第一步"],["卯","妳還在衡量 沒有把自己全放進去","把猶豫的理由列出來 圈最重要的一個"],["辰","妳卡在原地 進也不是 退也不是","先別逼自己選 把卡住的原因寫成一句話"],["巳","妳看得很細 一點小變化就會想很多","把妳看到的跟妳猜的 分成兩邊寫"],["午","妳一喜歡就往前衝 熱情藏不住","最想馬上做的那件事 先放一個小時"],["未","妳很念舊 有些人一直放在心上","挑一件舊東西 決定要留還是要收"],["申","妳腦袋裡裝了很多事 感情只是其中一件","把煩心的事列出來 只留最重要的兩件"],["酉","妳還在觀察 還沒決定要不要相信","寫下妳最在意的一個細節 它為什麼重要"],["戌","妳有妳的原則 受了委屈也很少說","把一句委屈 說給信任的朋友聽"],["亥","妳心裡放了很多 臉上看不太出來","找個安靜的地方 寫三行心裡話"],["紫微","妳習慣自己做主 不喜歡被催著回答","有人催妳的時候 先說「我想一下」"],["天機","妳想得很快 想到最後都是自己在累","給想最多的那件事十分鐘 時間到就停"],["太陽","妳本來就有溫度 不用一直證明自己","對著鏡子 說一個妳喜歡自己的地方"],["武曲","妳很努力往前 走得有點辛苦","好好吃一頓熱的 先不看手機"],["天同","妳待在熟悉的地方 舒服也有點不敢動","問自己 這份舒服是喜歡還是習慣"],["廉貞","妳的心有點搖擺 界線還沒想清楚","寫下一件能接受 一件不能接受的事"],["天府","妳想把關係守好 很多事都先包容","想吃什麼 照妳的意思選一次"],["太陰","妳很細膩 感受都默默收在心裡","把現在的心情 用三個詞寫下來"],["貪狼","妳心裡有很想要的 也很容易被吸引","想一想 妳要的是那個人還是那種感覺"],["巨門","妳有話想問清楚 又怕一開口變成吵架","把質問的那句 改成「我想知道」開頭"],["天相","妳很在意對等 誰讓得多心裡有數","想想最近一次讓步 妳是不是真的願意"],["天梁","妳要的是安心 信任得一點一點來","答應自己一件小事 然後真的做到"],["七殺","妳很想靠近 又怕自己受傷","跟自己說一句「我有點怕」 先不用解決"],["破軍","舊的方式走不太下去了 妳心裡也有感覺","丟掉一樣早就不用的東西 先動一小步"],["左輔","妳常常幫別人 很少開口要人幫","請一個人 幫妳一個小忙"],["右弼","妳很會陪別人 自己的事都放後面","把要給朋友的建議 先對自己說一次"],["文昌","妳一直重播同一件事 想找一個說法","把那件事從頭寫一次 寫完就把本子合上"],["文曲","妳感受很多 說出口的只有一點點","錄一段語音給自己 不用傳出去"],["天魁","妳把在意的人看得很重 自己排在後面","排半小時 只做妳自己想做的事"],["天鉞","妳不用什麼都自己來 可以接受別人的好","傳訊息 謝謝一個幫過妳的人"],["祿存","妳把心意都留著 停在原地一陣子了","把一句放很久的話 完整寫出來"],["天馬","妳心裡坐不住 想換個地方喘口氣","換一條平常不會走的路回家"],["擎羊","妳最近身上有刺 因為有地方被弄痛了","把最痛的那一點寫下來 先不拿去吵"],["陀羅","同一個問題 妳已經繞了好幾圈","找出妳每次都會做的那一步 這次先不做"],["火星","妳的情緒來得很快 自己也嚇一跳","情緒一上來 先離開現場五分鐘"],["鈴星","別人隨口一句話 妳會難受很久","寫下刺到妳的那句 旁邊寫真正的感受"],["地空","妳心裡空了一塊 一直用忙來蓋住","留十分鐘什麼都不做 看最先想到什麼"],["地劫","妳的力氣一直往外給 留給自己的很少","挑一件可以晚點做的事 往後挪"],["化祿","妳比前陣子鬆了一點 心裡的結開始動了","記下一件讓妳覺得輕鬆的事"],["化權","妳想把方向握在手上 放手會不安心","挑一件小事讓別人決定 不去改它"],["化科","妳開始想把事情弄清楚 不想再用猜的","寫下妳真正想問的問題 只留一個"],["化忌","有一件事妳一直放不下 自己也知道很累","把那件事寫下來 先不找答案"]],KEY='ac-today-card',$=function(i){return document.getElementById(i)};
+  // 台灣時間的今天
+  function today(){return new Date(Date.now()+288e5).toISOString().slice(0,10)}
+  function load(){try{var r=JSON.parse(localStorage.getItem(KEY));return r&&r.d===today()&&C[r.c]?r.c:-1}catch(e){return -1}}
+  // 真隨機：丟掉會造成偏差的尾數，54 張機率一樣
+  function pick(){var a=new Uint32Array(1),m=4294967296-4294967296%C.length;do{crypto.getRandomValues(a)}while(a[0]>=m);return a[0]%C.length}
+  function src(i){return 'c/'+('0'+(i+1)).slice(-2)+'.jpg'}
+  function show(i,old){var m=$('card');m.src=src(i);m.alt='今天的牌：'+C[i][0]+'。'+C[i][1]+'。小動作：'+C[i][2];
+    $('before').hidden=true;$('after').hidden=false;$('again').hidden=!old;}
+  var UA=navigator.userAgent,MOB=/Android|iPhone|iPad|iPod/i.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1);
+  document.querySelectorAll('[data-say]').forEach(function(a){a.target='_blank';a.rel='noopener';
+    a.href=MOB?'https://line.me/R/oaMessage/%40954eyitk/?'+encodeURIComponent(a.dataset.say):'https://lin.ee/7TJ603O';});
+  var day=today(),had=load();
+  if(had>=0)show(had,true);
+  else{
+    var n=pick(),pre=new Image();pre.src=src(n); // 先把這一張載好，點下去馬上翻
+    $('draw').onclick=function(){
+      this.onclick=null;
+      var o=load();if(o>=0){show(o,true);return} // 別的分頁已經抽過
+      try{localStorage.setItem(KEY,JSON.stringify({d:today(),c:n}))}catch(e){}
+      if(window.gtag)gtag('event','card_draw',{tool:'today-card',card:C[n][0]});
+      this.classList.add('flat');
+      setTimeout(function(){var m=$('card');m.classList.add('flat');show(n,false);scrollTo(0,0);void m.offsetWidth;m.classList.remove('flat')},220);
+    };
+  }
+  // 頁面一直開著、隔天再回來，就換成新的一天
+  document.addEventListener('visibilitychange',function(){if(!document.hidden&&today()!==day)location.reload()});
+})();
+</script>
+</body>
+</html>
