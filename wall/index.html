@@ -134,7 +134,7 @@ dialog{border:0;color:#f3eee4;font-family:inherit;text-align:center}dialog::back
     $('g').innerHTML=d.c.map(function(c,i){var o=seen[cur][i];return '<button type="button" class="c'+(o?' on':'')+'" data-i="'+i+'" aria-label="'+(o?label(c):'第 '+(i+1)+' 張 蓋著的牌')+'"><span class="i"><span class="b">'+(c.i?'<em>第 '+(i+1)+' 步</em>':'')+'</span>'+face(c)+'</span></button>'}).join('');
     ['a1','a2'].forEach(function(id,i){var a=$(id),x=d.a[i];a.textContent=x[0];a.dataset.ac='wall-'+cur+'-'+(i?'talk':'join');a.target='_blank';a.rel='noopener';
       var y=document.querySelector('#e a:nth-of-type('+(i+1)+')');if(cur==='tarot'){y.textContent=x[0];y.dataset.ac='wall-tarot-end-'+(i?'talk':'join');y.target='_blank';y.rel='noopener'}
-      a.href=MOB?'https://line.me/R/oaMessage/%40954eyitk/?'+encodeURIComponent(x[1]):'https://lin.ee/7TJ603O';if(cur==='tarot')y.href=a.href;});
+      a.href=MOB?'https://line.me/R/oaMessage/%40954eyitk/?'+encodeURIComponent(x[1]):'https://lin.ee/wm7XB3jK';if(cur==='tarot')y.href=a.href;});
     var P=function(x){return '<figure><img src="'+x[0]+'.jpg" alt="'+(x[1]||d.g[0])+'" width="'+(d.g[1].length>1&&x!==d.top?600:900)+'" height="'+x[2]+'" loading="lazy">'+(x[1]?'<figcaption>'+x[1]+'</figcaption>':'')+'</figure>'};
     $('top').hidden=!d.top;$('top').innerHTML=d.top?P(d.top).replace(/<.?figure>/g,''):'';
     $('p').innerHTML='<h2>'+d.g[0]+'</h2><div'+(d.g[1].length>1?' class="two"':'')+'>'+d.g[1].map(P).join('')+'</div>';

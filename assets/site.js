@@ -15,7 +15,7 @@
   // 四個工具的結果下面第一顆按鈕：手機開官方 LINE 並帶好「想看他心裡」；電腦版 LINE 不支援帶字，改開加好友連結
   var SEE=['real-or-play','match','read-no-reply','giver'],UA=navigator.userAgent,
     MOB=/Android|iPhone|iPad|iPod/i.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1),
-    SEEURL=MOB?'https://line.me/R/oaMessage/%40954eyitk/?'+encodeURIComponent('想看他心裡'):'https://lin.ee/7TJ603O';
+    SEEURL=MOB?'https://line.me/R/oaMessage/%40954eyitk/?'+encodeURIComponent('想看他心裡'):'https://lin.ee/wm7XB3jK';
   function see(d){if(SEE.indexOf(d.dataset.tool)<0)return;document.body.classList.add('has-see');
     d.insertAdjacentHTML('beforebegin','<div class="ac-see"><p>測驗看的是他做了什麼 牌看的是他心裡怎麼想</p><a data-ac="see-heart" href="'+SEEURL+'" target="_blank" rel="noopener">想看他心裡怎麼想</a></div>');}
   function fill(){document.querySelectorAll('.ac-next:not([data-done])').forEach(function(d){d.dataset.done=1;see(d);
